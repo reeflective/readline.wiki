@@ -1,13 +1,17 @@
 
-## Vim Input Modes
+## Input Modes
 
-### Setting up the shell Vim input mode
+Two different input (or editing) modes are available: the usual suspects, Vim or Emacs.
+
+------
+## Vim input mode
+
+This will make the shell to recognize Vim-bindings (the same way other known shells -ZSH between others- do).
 
 ```go
-Instance.InputMode = readline.Vim
+console.InputMode = readline.Vim
 ```
 
-This will make the shell to recognize Vim-bindings (the same other shells do).
 The shell understands the following Vim editing modes:
 - `INSERT`
 - `NORMAL`
@@ -20,19 +24,20 @@ The shell understands the following Vim editing modes:
 By default, Vim status will be printed in the prompt (either at beginning if 2-line prompt, or at the end if 1-line).
 To set/unset it:
 ```go
-Instance.ShowVimMode = true
-Instance.ShowVimMode = false 
+c.shell.ShowVimMode = true
+c.shell.ShowVimMode = false 
 ```
 
-You can also require the different editing modes statuses to be coloried with:
+You can also require the different editing modes statuses to be colorized with the following (colors cannot be customized at the moment):
 ```go
-Instance.VimModeColorize = true
+c.shell.VimModeColorize = true
 ```
 
-As explained in the various [Prompts] sections, you can combined any of these parameters 
-with custom prompt strings, and for either 1-line or 2-line prompts.
+As explained in the various [Prompts](https://github.com/maxlandon/readline/wiki/Vim-Prompt) sections, you can combined any of these parameters 
+with custom prompt strings, and for either 1-line or 2-line prompts. You can go on setting it up at this point.
 
 
+----
 ### Available key strokes & patterns 
 
 In the `NORMAL` mode, the following keys are supported:
@@ -73,3 +78,12 @@ Keys applying in both the `NORMAL` and `DELETE` modes.
 - `E`  - (move/apply action) to the end of current word (but up to the next space character encountered)
 - `x`  - Delete the character under cursor, or the number of characters as defined by the current number of Vim iterations.
 - `$`  - (apply) to everything until the end of line.
+
+
+------
+## Emacs input mode
+
+The emacs binding or obviously more simple. they resume to this:
+```go
+c.shell.InputMode = readline.Emacs
+```

@@ -2,10 +2,7 @@
 
 #### Getting started
 * [ Embedding readline in a project ](https://github.com/maxlandon/readline/wiki/Embedding-Readline-In-A-Project)
-
-#### Input modes
-* [ Vim ](https://github.com/maxlandon/readline/wiki/Vim)
-* [ Emacs ](https://github.com/maxlandon/readline/wiki/Emacs)
+* [ Input Modes ](https://github.com/maxlandon/readline/wiki/Input-Modes)
 
 #### Prompt system
 * [ Vim mode ](https://github.com/maxlandon/readline/wiki/Vim-Prompt)
