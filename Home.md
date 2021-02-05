@@ -3,11 +3,18 @@
 
 The documentation and examples pictures have been realized with a [Sliver](https://github.com/BishopFox/sliver) 
 client console, so that one can see what can be done with the readline library. Huge thanks to Sliver maintainers for their agreement !
-
 As well, the subset of commands/options/arguments bound the example console in the `examples/commands.go` file is from the Sliver project.
+
+In order to use the readline library at the best of its possibilities and with the smallest number of problems, **it is strongly advised**
+to read the documentation in the order below: **it will guide you step-by-step, from instantiating a shell into your project all the way to
+adding completion groups, going through prompt systems, etc**, in between. Have fun !
+
 
 -----
 ## Table of Contents 
+
+#### Getting started
+* [ Embedding readline in a project ](https://github.com/maxlandon/readline/wiki/Embedding-Readline-In-A-Project)
 
 ### Input modes
 * [ Vim ](https://github.com/maxlandon/readline/wiki/Vim)
@@ -37,6 +44,7 @@ As well, the subset of commands/options/arguments bound the example console in t
 * [ Colors/Effects Usage ](https://github.com/maxlandon/readline/wiki/Colors-&-Effects-Usage)
 
 
+-----
 ## File Contents
 
 Below is a summary of the content for most files. The list is not complete, as I did not have the occasion yet to dig in some of them. The list is structured by topic/domain.

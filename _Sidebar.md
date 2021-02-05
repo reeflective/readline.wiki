@@ -1,5 +1,8 @@
 * [Home](https://github.com/maxlandon/readline/wiki)
 
+#### Getting started
+* [ Embedding readline in a project ](https://github.com/maxlandon/readline/wiki/Embedding-Readline-In-A-Project)
+
 #### Input modes
 * [ Vim ](https://github.com/maxlandon/readline/wiki/Vim)
 * [ Emacs ](https://github.com/maxlandon/readline/wiki/Emacs)
