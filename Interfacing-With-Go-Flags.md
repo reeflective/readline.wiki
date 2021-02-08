@@ -127,14 +127,14 @@ func (c *console) Start() (err error) {
                 // Start reading the user input, yield completions, etc.
 		line, _ := c.Readline()
 
-		// Split and sanitize input
+                // Optional part 
+                // --------------------------------------------------------------------
+		// Split and sanitize the input line, after each space. 
 		sanitized, empty := sanitizeInput(line)
 		if empty {
 			continue
 		}
 
-                // Optional part 
-                // --------------------------------------------------------------------
 		// Process various tokens on input (environment variables, paths, etc.)
 		// These tokens will be expaneded by completers anyway, so this is not absolutely required.
 		envParsed, _ := completers.ParseEnvironmentVariables(sanitized)
