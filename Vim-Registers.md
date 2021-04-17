@@ -15,7 +15,7 @@ Registers are implemented in this library. The following registers are usable:
 Yank/paste operations of any sort can occur and be assigned to registers. An example sequence that should be familiar to Vim users:
 
 * To copy to the `d` register the next 4 words: `"d y4w`
-* To append to this `d` register the cuttend end of line: `"D d$"`
+* To append to this `d` register the cuttend end of line: `"D d$`
 * In this example, the `d` register buffer is also the buffer in the default register `""`
 * You could either:
     - Paste 3 times this buffer while in Normal mode: `3p`
