@@ -5,7 +5,7 @@
 
 Registers are implemented in this library. The following registers are usable:
 
-* The default `""` register, which is used for many shortCuts and sequences (ex: `CtrlW`, `CtrlY`)
+* The default `""` register, which is used for many shortcuts and sequences (ex: `CtrlW`, `CtrlY`, `yank`, `cut`, etc)
 * 10 numbered registers, to which bufffers are automatically added (`"0`, or `"5`, etc)
 * 26 lettered registers (lowercase), to which you can append with `"D` (D being the uppercase of the `"d` register)
 * Triggered in Insert Mode with `Alt"` (buggy sometimes: goes back to Normal mode selecting a register, will have to fix this)
@@ -22,4 +22,4 @@ Yank/paste operations of any sort can occur and be assigned to registers. An exa
     - Paste the buffer once in Insert mode: `CtrlY`
 
 
-You can also show and cycle through your current registers (as completions) with `Alt"`.
+You can also show and cycle through your current registers (as completions) with `Alt-Shift-R"` by default.

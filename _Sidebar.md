@@ -9,4 +9,4 @@
 * [Vim mode](./Vim-Mode)
 * [Custom callbacks & handlers](./Custom-Callbacks)
 * [Completions & Hints](./Completions-&-Hints)
-* [Widgets list](./Widgets-List)
+* [Other features](./Other-Features)

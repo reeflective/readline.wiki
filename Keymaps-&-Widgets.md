@@ -1,4 +1,7 @@
 
+This page lists the various widgets for the readline library, and gives explanations for its keymap model.
+If you instead want to know how to configure your readline instance, check the [configuration file](./Configuration-File) page.
+
 # Table of Contents
 
 - [Table of Contents](#table-of-contents)
