@@ -1,8 +1,21 @@
 
+As explained in the README, the readline library model is strongly influenced by the Z-Shell architecture,
+which rests on a local (potentially empty) and a main keymap against which to test the keys input by the user.
+
+This model is quite powerful and efficient, as it allows efficient combinatory use of various line editing
+widgets, with a pretty reliable fallback behavior, as well as a strong integration and support of completion
+actions, incremental search, history control, etc.
+
+Therefore, the following list of widgets, descriptions and default keybinds have been directly copied from
+the [Z-Shell ZLE manual page](https://zsh.sourceforge.io/Doc/Release/Zsh-Line-Editor.html#Zsh-Line-Editor). The non-implemented widgets have been removed from the list, new ones have 
+been added, and descriptions adapted where the behavior differs.
+
 # Table of Contents
 
 - [Table of Contents](#table-of-contents)
 - [Keymaps](#keymaps)
+    - [Available keymaps](#available-keymaps)
+    - [How keymaps work](#how-keymaps-work)
 - [Widgets](#widgets)
     - [Notes](#notes)
     - [Movement](#movement)
@@ -15,6 +28,48 @@
 
 ----
 # Keymaps 
+
+## Available keymaps 
+
+Initially, there are 5 **editing** keymaps:
+* `emacs` - EMACS emulation 
+* `viins` - Vim insert mode 
+* `vicmd` - Vim command/normal mode 
+* `viopp` - Vim operator pending 
+* `visual` - Vim selection active 
+
+Additionally, two other keymaps:
+* `isearch` - Incremental search mode, used either history or tab completion results incremental search (eg. fuzzy search).
+* `menuselect` - Completion keymap, active when the user asks for completions.
+
+## How keymaps work
+
+The shell has a `local` keymap (empty by default) and a `main` keymap (never empty):
+- `local`: can be `viopp`, `visual`, `isearch` or `menuselect`.
+- `main`: can be `emacs`, `viins` or `vicmd`.
+
+When a user enters a key, it is first tested against the local keymap. If the key matches one of the binds, and that no
+other widgets in the local keymap match this key by prefix, the widget is executed, and the shell goes back to read another key.
+
+When no widget is matched in the `local` keymap (or if it's empty), the same process happens in the `main` keymap.
+When no keys are matched here either, the key is litteraly inserted in the command line.
+
+The readline library does _not_ make use of timeouts to read keys and match widgets against them: when a given key
+matches one widget bind exactly, but also one or more other widgets by prefix, the perfectly matched widget is
+stored, and the shell reads another key. If the aggregate keys match a widget, it will be executed, and the one
+saved previously is dropped. Otherwise, if the keys don't match anything, the saved widget is executed with the
+second key passed as argument to it.
+
+An example is the `vaW` combination in Vim mode. Here is the process explained step by step:
+- User enters `v`: the shell enters Visual mode.
+- User enters `a`: the `select-surround` widget matches exactly, but `select-a-word`, 
+  `select-in-word`, etc, also match by prefix: `select-surround` is cached.
+- User enters `"`: The aggregate keys are now `a"`. Since no bind exists in Vim 
+  operator pending mode for it, the `select-surround` widget is executed with
+  `"` as the character to search as a surround element.
+- Alternatively, user enters `W`: The aggregate keys are `aW`, which matches `select-a-blank-word`:
+  this widget is thus executed, and the previously cached `select-surround` is dropped.
+  
 
 ----
 # Widgets
