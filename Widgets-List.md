@@ -1,13 +1,32 @@
 
-### Keymaps
+# Table of Contents
 
-### Widgets
+- [Table of Contents](#table-of-contents)
+- [Keymaps](#keymaps)
+- [Widgets](#widgets)
+    - [Notes](#notes)
+    - [Movement](#movement)
+    - [History Control](#history-control)
+    - [Modifying Text](#modifying-text)
+    - [Arguments](#arguments)
+    - [Completion](#completion)
+    - [Miscellaneous](#miscellaneous)
+    - [Text Objects](#text-objects)
+
+----
+# Keymaps 
+
+----
+# Widgets
+
+## Notes
 
 The notation is as follows:
 - `widget-name` `(Emacs default key)` `(Vim Normal key)` `(Vim Insert key)`
     Description
 
-## Movement	  	
+----
+## Movement
 
 - `vi-backward-blank-word` `(unbound)` `(B)` `(unbound)`
     Move backward one word, where a word is defined as a series of non-blank characters.
@@ -96,7 +115,8 @@ The notation is as follows:
     Move up a line in the buffer.
 
 
-## History Control	  	
+----
+## History Control
 
 - `beginning-of-buffer-or-history` `(ESC-<)` (`gg)` `(unbound)`
     Move to the beginning of the buffer, or if already there, move to the first event in the history list.
@@ -137,7 +157,7 @@ The notation is as follows:
     and if not found there in the main keymap (note that by default the isearch keymap is empty). 
     An interrupt signal, as defined by the stty setting, will stop the search and go back to the original line. 
 
-    Valid iearch widgets:
+    Valid incremental-search widgets:
     * accept-and-hold
     * accept-and-infer-next-history
     * accept-line
@@ -185,8 +205,8 @@ The notation is as follows:
     Search forward in the history for a line beginning with the current line up to the cursor. 
     This leaves the cursor in its original position.
 
-
-## Modifying Text	  	
+----
+## Modifying Text
 
 - `vi-add-eol` `(unbound)` `(A)` `(unbound)`
     Move to the end of the line and enter insert mode.
@@ -345,11 +365,142 @@ The notation is as follows:
     Copy the current line into the kill buffer.
 
 
-## Arguments	  	
+----
+## Arguments
 
-## Completion	  	
+- `digit-argument` `(ESC-0..ESC-9)` `(1-9)` `(unbound)`
+    Start a new numeric argument, or add to the current one. See also vi-digit-or-beginning-of-line. 
+    This only works if bound to a key sequence ending in a decimal digit.
 
-## Miscellaneous	  	
+- `neg-argument` `(ESC--)` `(unbound)` `(unbound)`
+    Changes the sign of the following argument. 
 
-## Text Objects	  	
+
+----
+## Completion
+
+- `accept-and-menu-complete`
+    In a menu completion, insert the current completion into the buffer, and advance to the next possible completion.
+
+- `complete-word`
+    Attempt completion on the current word.
+
+- `delete-char-or-list` `(^D)` `(unbound)` `(unbound)`
+    Delete the character under the cursor. If the cursor is at the end of the line, list possible completions for the current word.
+
+- `expand-cmd-path`
+    Expand the current command to its full pathname.
+
+- `expand-or-complete` `(TAB)` `(unbound)` `(TAB)`
+    Attempt shell expansion on the current word. If that fails, attempt completion.
+
+- `expand-or-complete-prefix`
+    Attempt shell expansion on the current word up to cursor.
+
+- `expand-history` `(ESC-space ESC-!)` (`unbound)` `(unbound)`
+    Perform history expansion on the edit buffer.
+
+- `expand-word` `(^X*)` (`unbound)` `(unbound)`
+    Attempt shell expansion on the current word.
+
+- `list-choices` `(ESC-^D)` `(^D =)` (^`D)`
+    List possible completions for the current word.
+
+- `list-expand` `(^Xg ^XG)` `(^G)` `(^G)`
+    List the expansion of the current word.
+
+- `magic-space`
+    Perform history expansion and insert a space into the buffer. This is intended to be bound to space.
+
+- `menu-complete`
+    Like complete-word, except that menu completion is used.
+
+- `menu-expand-or-complete`
+    Like expand-or-complete, except that menu completion is used.
+
+- `reverse-menu-complete`
+    Perform menu completion, like menu-complete, except that if a menu completion 
+    is already in progress, move to the previous completion rather than the next.
+
+- `end-of-list`
+    When a previous completion displayed a list below the prompt, 
+    this widget can be used to move the prompt below the list.
+
+
+----
+## Miscellaneous
+
+- `accept-and-hold` `(ESC-A ESC-a)` `(unbound)` `(unbound)`
+    Push the contents of the buffer on the buffer stack and execute it.
+
+- `accept-and-infer-next-history`
+    Execute the contents of the buffer. Then search the history list for a line matching the current one and push the event following onto the buffer stack.
+
+- `accept-line` `(^J ^M)` `(^J ^M)` `(^J ^M)`
+    Finish editing the buffer. Normally this causes the buffer to be executed as a shell command.
+
+- `accept-line-and-down-history` `(^O)` `(unbound)` `(unbound)`
+    Execute the current line, and push the next history event on the buffer stack.
+
+- `vi-cmd-mode` `(^X^V)` `(unbound)` `(^[)`
+    Enter command mode; that is, select the ‘vicmd’ keymap. Yes, this is bound by default in emacs mode.
+
+- `clear-screen` `(^L ESC-^L)` `(^L)` `(^L)`
+    Clear the screen and redraw the prompt.
+
+- `exchange-point-and-mark` `(^X^X)` `(unbound)` `(unbound)`
+    Exchange the cursor position (point) with the position of the mark. Unless a negative numeric argument is given, the region between point and mark 
+    is activated so that it can be highlighted. If a zero numeric argument is given, the region is activated but point and mark are not swapped.
+
+- `vi-set-buffer` `(unbound)` `(")` (`unbound)`
+    Specify a buffer to be used in the following command. See the [registers section](./Vim-Mode#Registers) in the Vim page.
+
+- `vi-set-mark` `(unbound)` `(m)` `(unbound)`
+    Set the specified mark at the cursor position.
+
+- `set-mark-command` `(^@)` (`unbound)` `(unbound)`
+    Set the mark at the cursor position. If called with a negative numeric argument, do not set the mark but deactivate the region 
+    so that it is no longer highlighted (it is still usable for other purposes). Otherwise the region is marked as active.
+
+- `undo` `(^_ ^Xu ^X^U)` `(u)` `(unbound)`
+    Incrementally undo the last text modification. 
+    Note that when invoked from vi command mode, the full prior change made in insert mode is reverted, the changes having been merged when command mode was selected.
+
+- `redo` `(unbound)` `(^R)` `(unbound)`
+    Incrementally redo undone text modifications.
+
+- `visual-mode` `(unbound)` `(v)` `(unbound)`
+    Toggle vim-style visual selection mode. If line-wise visual mode is currently enabled then it is changed to being character-wise.
+
+- `visual-line-mode` `(unbound)` `(V)` `(unbound)`
+    Toggle vim-style line-wise visual selection mode. If character-wise visual mode is currently enabled then it is changed to being line-wise.
+
+- `vi-digit-or-beginning-of-line` `(unbound)` `(0)` `(unbound)`
+    If the last command executed was a digit as part of an argument, continue the argument. Otherwise, execute vi-beginning-of-line.
+
+
+----
+## Text Objects
+
+Text objects are commands that can be used to select a block of text according to some criteria. 
+They are a feature of the vim text editor and so are primarily intended for use with vi operators or from visual selection mode. 
+However, they can also be used from vi-insert or emacs mode. Key bindings listed below apply to the viopp and visual keymaps.
+
+- `select-a-blank-word` `(aW)`
+    Select a word including adjacent blanks, where a word is defined as a series of non-blank characters. With a numeric argument, multiple words will be selected.
+
+- `select-a-shell-word` `(aa)`
+    Select the current command argument applying the normal rules for quoting.
+
+- `select-a-word` `(aw)`
+    Select a word including adjacent blanks, using the normal vi-style word definition. With a numeric argument, multiple words will be selected.
+
+- `select-in-blank-word` `(iW)`
+    Select a word, where a word is defined as a series of non-blank characters. With a numeric argument, multiple words will be selected.
+
+- `select-in-shell-word` `(ia)`
+    Select the current command argument applying the normal rules for quoting. If the argument begins and ends with matching quote characters, these are not included in the selection.
+
+- `select-in-word` `(iw)`
+    Select a word, using the normal vi-style word definition. With a numeric argument, multiple words will be selected.
 
