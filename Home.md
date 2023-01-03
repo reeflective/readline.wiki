@@ -1,8 +1,7 @@
 
 
 ### Documentation
-* [Introduction & Features](./Introduction-&-Features)
-* [Getting started](./Getting-Started)
+* [Introduction](./Introduction-&-Features)
 * [Configuration file](./Configuration-File)
 * [Keymaps & Widgets](./Keymaps-&-Widgets)
 * [Prompts](./Prompts)

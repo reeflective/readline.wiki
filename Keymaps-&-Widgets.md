@@ -72,7 +72,7 @@ An example is the `vaW` combination in Vim mode. Here is the process explained s
 ----
 # Widgets
 
-Conformmingly to its inspirations, the following list of widgets, descriptions and default keybinds have been 
+Conformingly to its inspirations, the following list of widgets, descriptions and default keybinds have been 
 directly copied from the [Z-Shell ZLE manual page](https://zsh.sourceforge.io/Doc/Release/Zsh-Line-Editor.html#Zsh-Line-Editor). The non-implemented widgets have been removed from the list, 
 new ones have been added, and descriptions adapted where the behavior differs.
 
