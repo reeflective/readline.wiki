@@ -1,6 +1,6 @@
 
 This readline library probably offers the most complete Vim edition mode out there.
-If you want to configure keybinds for each keymap, see the [configuration](https://github.com/reeflective/readline/readline.yml) and the [widgets](./Keymaps-&-Widgets).
+If you want to configure keybinds for each keymap, see the [configuration](https://github.com/reeflective/readline/tree/master/readline.yml) and the [widgets](./Keymaps-&-Widgets).
 
 This page gives additional explanations and details on features found in Vim modes.
 
@@ -8,7 +8,7 @@ This page gives additional explanations and details on features found in Vim mod
 
 Registers are implemented in this library. The following registers are usable:
 
-* The default `""` register, which is used for many shortcuts and sequences (ex: `CtrlW`, `CtrlY`, `yank`, `cut`, etc)
+* The default `""` register, which is used for many actions (`yank`, `cut`, etc)
 * 10 numbered registers, to which bufffers are automatically added (`"0`, or `"5`, etc)
 * 26 lettered registers (lowercase), to which you can append with `"D` (D being the uppercase of the `"d` register)
 * Triggered in Insert Mode with `Alt"` (buggy sometimes: goes back to Normal mode selecting a register, will have to fix this)

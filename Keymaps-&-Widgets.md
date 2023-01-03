@@ -60,13 +60,13 @@ second key passed as argument to it.
 
 An example is the `vaW` combination in Vim mode. Here is the process explained step by step:
 - User enters `v`: the shell enters Visual mode.
-- User enters `a`: the `select-surround` widget matches exactly, but `select-a-word`, `select-in-word`, etc. 
-  also match by prefix: `select-surround` is cached, and the `a` key is kept in the stack.
+- User enters `a`: the `vi-select-surround` widget matches exactly, but `select-a-word`, `select-in-word`, etc. 
+  also match by prefix: `vi-select-surround` is cached, and the `a` key is kept in the stack.
 - User enters `"`: The aggregate keys are now `a"`. Since no bind exists in Vim 
-  operator pending mode for it, the `select-surround` widget is executed with
+  operator pending mode for it, the `vi-select-surround` widget is executed with
   `"` as the character to search as a surround element.
 - Alternatively, user enters `W`: The aggregate keys are `aW`, which matches `select-a-blank-word`:
-  this widget is thus executed, and the previously cached `select-surround` is dropped.
+  this widget is thus executed, and the previously cached `vi-select-surround` is dropped.
   
 
 ----

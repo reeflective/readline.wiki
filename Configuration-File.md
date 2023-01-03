@@ -27,6 +27,16 @@ The configuration allows you to configure grossly those areas:
 - History behavior and autosuggestions.
 
 
+## Keybinds notation
+
+ The configuration file supports different notations for the keys:
+* Caret notation (such as the default below)
+* Hex notation (as the shell reads the keys, eg. `"\e"`, or `'\x01'`)
+* Regular expressions, ONLY IF they are enclosed in square brackets or parenthesis.
+    Example: `"[!-~]"` is a range matching any non-empty, non-modified character.
+             `"(\x1b[0-9])"` matches all numbers entered with Alt modifier (eg. Alt+3)
+
+
 ## Loading configurations
 
 In general, library developers will want to check for a system/user-wide configuration file:
