@@ -11,12 +11,14 @@ It is advised, however, to directly copy this file into either:
 - `~/.config/reeflective/readline.yml`
 - `~/.readline.yml`
 
-This is so for because:
+This is because:
 - The YAML library used will not preserve comments when saving the file from a call
   to the readline code, thus impairing users from having explanations about each setting.
 - The readline shell will live reload the configuration each time the latter changes
   (also displaying a notification -optionally with the error if loading failed- in the shell)
 
+
+## Configuration areas
 The configuration allows you to configure grossly those areas:
 - Cursor styles for the various keymap input modes (Vim modes, and Emacs)
 - Keymaps for each available keymap (see [here] for a list of keymaps and widgets)

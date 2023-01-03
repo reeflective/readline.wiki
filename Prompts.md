@@ -7,7 +7,6 @@ Readline supports most of the prompts offered by [Oh-My-Posh](https://github.com
 - `Transient` - A prompt being printed in place of `PS1` after command/line execution.
 
 Additionally, readline supports those prompts for any valid oh-my-posh configuration. 
-Again, the [console library example](https://github.com/reeflective/console) makes use of such a prompt engine.
 
 
 ## Prompt handlers
@@ -54,7 +53,7 @@ The shell offers two methods to print output with different behavior.
 ### Transient log
 The first method will actually "push" the prompt below a log line to be printed. In detail,
 the current prompt/line/helpers are cleared, the log output is printed, and the prompt/line
-is redisplay below it.
+is redisplayed below it.
 
 ```go
 func (rl *Instance) LogTransient(msg string, args ...interface{})
