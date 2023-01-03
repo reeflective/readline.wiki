@@ -21,10 +21,10 @@ highlighting to it.
 ## Syntax completion
 The syntax completion function is different to the `Completer` signature:
 ```go
-SyntaxCompleter func(line []rune, cursor int) (tokens []rune, pos int)
+SyntaxCompleter func(line []rune, cursor int) ([]rune, int)
 ```
-As its documentation says, the function should return a list of completion candidates that
-are only made of one rune, and the new cursor position (which should generally not change)
+As its documentation says, the function should return an updated version of the line, 
+and the new cursor position (which should generally not change)
 
 Note that the shell already supports automatic insertion of matching quotes and brackets
 by default. Therefore this function should be seldom used, and might even disappear in 
