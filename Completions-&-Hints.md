@@ -14,12 +14,13 @@ readline completions, for instance with the `CompleteRaw(values)` function (see 
 # Table of Contents
 
 - [Table of Contents](#table-of-contents)
-    - [The `Completions` type](#the-completions-type)
-    - [Components of completion candidates](#components-of-completion-candidates)
+    - [The `Completions` container](#the-completions-container)
+    - [Completion Candidates](#completion-candidates)
     - [Autosuffix removal](#autosuffix-removal)
+    - [Hints and usage strings](#hints-and-usage-strings)
     - [Some examples](#some-examples)
 
-## The `Completions` type
+## The `Completions` container
 The readline shell uses the following signature as a valid completer function
 (the `line` parameter is the whole input line, and `cursor` is the cursor position index):
 ```go
@@ -48,7 +49,7 @@ type Completions struct {
 ```
 
 
-## Components of completion candidates
+## Completion Candidates
 In this section we explain the various components of a single completion candidate, 
 and the effect they have on the completion system. This is the code:
 ```go
@@ -102,6 +103,42 @@ and you want to complete what is inside it.
 Lastly, the [console application] library makes heavy use of this for completing
 flags, interspersed or not, and completing lists of arguments when the flags are
 arrays or maps.
+
+
+## Hints and usage strings
+
+The readline shell supports printing various hints below the current input line,
+just above any completions. The `Completions` container also allows to provide
+such hints for a given completion context.
+
+It allows you to return generally two types/purposes of messages:
+- Usage messages, set to indicate what is expected (when no completions are given)
+- Error messages, when you attempted to provide completions but that you could not 
+  for some reason. Note the `Suppress()` method below to ignore some errors.
+
+Those hints above can be provided by two different functions:
+```go
+func Message(msg string, args ...interface{}) Completions 
+func (c Completions) Usage(usage string, args ...interface{})
+```
+
+An example of using each:
+```go
+// Message is generally used to notify something went wrong.
+err := getCompsFromSomwehere
+if err != nil {
+    comps := readline.Message("Failed to fetch a list of completions")
+}
+
+// Usage is more used when you know that you don't have completions
+// to give, but you still want to give the user a hint on what is wanted.
+comps := comps.Usage("An IPv4 address used as positional argument")
+```
+
+Both functions -and the messages they return- will actually have the same behavior:
+printing those messages below the current input line. Note that these strings can
+contain arbitrary escaped colors/text effects: the shell will both render them and
+correctly take them into account when padding/displaying.
 
 
 ## Some examples
