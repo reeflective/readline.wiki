@@ -1,15 +1,10 @@
 
-## Principles
-
 The `.inputrc` file is well established and known from bash users. For those unfamiliar,
 the inputrc is a user-wide configuration for specifying input keys behavior for legacy
 readline libraries.
 
 The readline library offers a similar file, called `readline.yml`.
 Its encoding (YAML) might be enlarged in the future.
-
-
-## The configuration file
 
 By default, any application compiled with readline will embed the [default configuration](https://github.com/reeflective/readline/readline.yml).
 It is advised, however, to directly copy this file into either:
@@ -48,6 +43,12 @@ if err != nil && err == readline.ErrNoSystemConfig {
 data, err := GetConfigFromNetworkHandler() 
 err = config.LoadFromBytes(data)
 ```
+
+As noted above, any file loaded from one the filesystem-based calls will also be watched
+for changes, and automatically reloaded when changed, notifying the user from within the
+the shell, optionally with the error message if loading failed.
+This is useful as YAML can be quite pesky at times.
+
 
 ## Modifying configuration in code
 
