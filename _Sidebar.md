@@ -6,6 +6,6 @@
 * [Prompts](./Prompts)
 * [History Sources](./History-Sources)
 * [Vim mode](./Vim-Mode)
-* [Custom callbacks & handlers](./Custom-Callbacks)
+* [Custom callbacks](./Custom-Callbacks)
 * [Completions & Hints](./Completions-&-Hints)
 * [Other features](./Other-Features)

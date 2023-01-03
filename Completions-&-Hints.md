@@ -1,0 +1,109 @@
+
+The readline library offers an advanced -yet quite simple to use- completion API.
+As said before, its behavior and features are mostly similar to the Z-Shell completion 
+system, while offering a much narrower API to attain those features.
+
+See [here](https://github.com/reeflective/readline/tree/master/completions.go) for a list of the completions functions and types offered by the readline API.
+
+The latter is heavily inspired (if not outright copied) from the [carapace completion API](https://github.com/rsteube/carapace),
+but trimmed down to its most essential methods.
+Note that you can easily tunnel completions provided by carapace functions as  
+readline completions, for instance with the `CompleteRaw(values)` function (see below).
+
+
+# Table of Contents
+
+- [Table of Contents](#table-of-contents)
+    - [The `Completions` type](#the-completions-type)
+    - [Components of completion candidates](#components-of-completion-candidates)
+    - [Autosuffix removal](#autosuffix-removal)
+    - [Some examples](#some-examples)
+
+## The `Completions` type
+The readline shell uses the following signature as a valid completer function
+(the `line` parameter is the whole input line, and `cursor` is the cursor position index):
+```go
+Completer func(line []rune, cursor int) Completions
+```
+
+The `Completions` type will store all completion candidates and all meta-parameters,
+which are various settings that are used when either building completions, or managing
+how they are inserted, trimmed, etc.
+
+Here is a snippet of its internals, for the sake of detail:
+```go
+type Completions struct {
+    values   rawValues          // All completion candidates
+    messages messages           // All messages to be printed as hints below the line, above completions.
+    noSpace  suffixMatcher      // Stores a list of runes against which to perform autosuffix-removal
+    usage    string             // A single usage message (identical to messages in its working).
+    listLong map[string]bool    // A list of tags for which to force listing comps below each other.
+    noSort   map[string]bool    // A list of tags for which we should not sort the completions.
+
+    // Initially this will be set to the part of the current word
+    // from the beginning of the word up to the position of the cursor;
+    // it may be altered to give a common prefix for all matches.
+    PREFIX string
+}
+```
+
+
+## Components of completion candidates
+In this section we explain the various components of a single completion candidate, 
+and the effect they have on the completion system. This is the code:
+```go
+type Completion struct {
+    Value       string // Value is the value of the completion as actually inserted in the line
+    Display     string // When display is not nil, this string is used to display the completion in the menu.
+    Description string // A description to display next to the completion candidate.
+    Style       string // An arbitrary string of color/text effects to use when displaying the completion, in SGR notation.
+    Tag         string // All completions with the same tag are grouped together and displayed under the tag heading.
+}
+```
+
+Notes additional to code comments:
+- `Value`: In most cases, you don't need to take care of adding the current word prefix to them. 
+  Readline takes care of it. See the next section for details.
+- `Display`: When the display is empty, readline automatically uses the `Value` for it.
+- `Style`: Be sure to pass style strings in [ANSI-compliant](https://en.wikipedia.org/wiki/ANSI_escape_code) notation **without escape sequences**.
+- `Tag`: Other than grouping results together under a heading, the tag can also be used for
+  specific listing/sorting behaviors, as seen in the previous section.
+
+
+## Autosuffix removal
+As seen in the `Completions` container type above, there is a `suffixMatcher` type.
+This is simply a list of runes, which can populated with the following function:
+```go
+// NoSpace disables space suffix for given characters (or all if none are given).
+// These suffixes will be used for all completions that have not specified their
+// own suffix-matching patterns.
+// This is used for slash-autoremoval in path completions, comma-separated completions, etc.
+func (c Completions) NoSpace(suffixes ...rune) Completions {
+	if len(suffixes) == 0 {
+		c.noSpace.Add('*')
+	}
+	c.noSpace.Add(suffixes...)
+	return c
+}
+```
+As its documentation implies, the list of runes that it stores are compared against
+the last rune of a to-be-inserted completion candidate, and removes this last rune
+when the next entered key conforms to specific requirements.
+
+For instance, in general, if a completion ending with a space is to be inserted,
+and that the next entered key is a space, the net result is 0: one space pruned,
+and one space inserted.
+
+This behavior is especially noticable for directory paths, where you can either
+"abandon" the current path completion with a space (removing a slash if the candidate
+was a directory), or typing a slash because you're good with the current candidate,
+and you want to complete what is inside it.
+
+Lastly, the [console application] library makes heavy use of this for completing
+flags, interspersed or not, and completing lists of arguments when the flags are
+arrays or maps.
+
+
+## Some examples
+
+

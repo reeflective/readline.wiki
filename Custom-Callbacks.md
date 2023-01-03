@@ -9,8 +9,8 @@ the shell API allows to add custom `EventCallbacks` which can:
 
 The following is a function callback:
 ```go
-var killerCallback = func(key string, line []rune, cursor int) *readline.EventReturn {
-    ret := &readline.EventReturn{}
+var killerCallback = func(key string, line []rune, cursor int) readline.EventReturn {
+    ret := readline.EventReturn{}
 
     // We might modify the line and move the cursor, depending on the key, etc.
     ret.NewPos = cursor - len(line) 

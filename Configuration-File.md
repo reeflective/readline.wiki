@@ -21,7 +21,7 @@ This is because:
 ## Configuration areas
 The configuration allows you to configure grossly those areas:
 - Cursor styles for the various keymap input modes (Vim modes, and Emacs)
-- Keymaps for each available keymap (see [here] for a list of keymaps and widgets)
+- Keymaps for each available keymap (see [here](./Keymaps-&-Widgets) for a list of keymaps and widgets)
 - Completion behavior.
 - Prompt behavior.
 - History behavior and autosuggestions.
@@ -30,7 +30,7 @@ The configuration allows you to configure grossly those areas:
 ## Keybinds notation
 
  The configuration file supports different notations for the keys:
-* Caret notation (such as the default below)
+* Caret notation (`^C`, `^X^X` `^[A`, ...)
 * Hex notation (as the shell reads the keys, eg. `"\e"`, or `'\x01'`)
 * Regular expressions, ONLY IF they are enclosed in square brackets or parenthesis.
     Example: `"[!-~]"` is a range matching any non-empty, non-modified character.
@@ -82,7 +82,7 @@ config.HistoryAutosuggest = true // Fish-style history autosuggestions.
 ## Saving configuration
 
 Note that this will actually not preserve the comments in the configuration file.
-As well, there might be probably very occasions on which you want to save the 
+As well, there might be probably very few occasions on which you want to save the 
 configuration file, except from the library is ran for the first time on a system.
 In this case, the following call will save the default configuration (with comments):
 ```go
