@@ -3,13 +3,14 @@ The readline library offers an advanced -yet quite simple to use- completion API
 As said before, its behavior and features are mostly similar to the Z-Shell completion 
 system, while offering a much narrower API to attain those features.
 
-See [here](https://github.com/reeflective/readline/tree/master/completions.go) for a list of the completions functions and types offered by the readline API.
-
 The latter is heavily inspired (if not outright copied) from the [carapace completion API](https://github.com/rsteube/carapace),
 but trimmed down to its most essential methods.
 Note that you can easily tunnel completions provided by carapace functions as  
 readline completions, for instance with the `CompleteRaw(values)` function (see below).
 
+Related documentation resources:
+- The file containing the completions API is [here](https://github.com/reeflective/readline/tree/master/completions.go). 
+- The list of available completion widgets is [here](./Keymaps-&-Widgets#Completion).
 
 # Table of Contents
 
@@ -18,7 +19,6 @@ readline completions, for instance with the `CompleteRaw(values)` function (see 
     - [Completion Candidates](#completion-candidates)
     - [Autosuffix removal](#autosuffix-removal)
     - [Hints and usage strings](#hints-and-usage-strings)
-    - [Some examples](#some-examples)
 
 ## The `Completions` container
 The readline shell uses the following signature as a valid completer function
@@ -140,7 +140,5 @@ printing those messages below the current input line. Note that these strings ca
 contain arbitrary escaped colors/text effects: the shell will both render them and
 correctly take them into account when padding/displaying.
 
-
-## Some examples
 
 
