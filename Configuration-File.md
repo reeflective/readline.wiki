@@ -3,8 +3,8 @@ The `.inputrc` file is well established and known from bash users. For those unf
 the inputrc is a user-wide configuration for specifying input keys behavior for legacy
 readline libraries.
 
-The readline library offers a similar file, called `readline.yml`.
-Its encoding (YAML) might be enlarged in the future.
+The readline library offers a similar file, called `readline.yml`. Its encoding (YAML) 
+might be enlarged in the future. The readline shell supports configuration hot-reload.
 
 By default, any application compiled with readline will embed the [default configuration](https://github.com/reeflective/readline/tree/master/readline.yml).
 It is advised, however, to directly copy this file into either:
