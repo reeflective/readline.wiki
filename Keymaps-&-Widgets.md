@@ -107,18 +107,11 @@ The notation is as follows:
 - `beginning-of-line` `(^A)` `(unbound)` `(unbound)`
     Move to the beginning of the line. If already at the beginning of the line, move to the beginning of the previous line, if any.
 
-- `vi-beginning-of-line`
-    Move to the beginning of the line, without changing lines.
-
-- `down-line` `(unbound)` `(unbound)` `(unbound)`
-    Move down a line in the buffer.
-
 - `end-of-line` `(^E)` `(unbound)` `(unbound)`
     Move to the end of the line. If already at the end of the line, move to the end of the next line, if any.
 
 - `vi-end-of-line` `(unbound)` `($)` (`unbound)`
-    Move to the end of the line. If an argument is given to this command, 
-    the cursor will be moved to the end of the line (argument - 1) lines down.
+    Move to the end of the line.
 
 - `vi-forward-blank-word` `(unbound)` `(W)` `(unbound)`
     Move forward one word, where a word is defined as a series of non-blank characters.
@@ -163,12 +156,6 @@ The notation is as follows:
 - `vi-goto-mark` `(unbound)` `(‘)` (`unbound)`
     Move to the specified mark.
 
-- `vi-goto-mark-line` `(unbound)` `(’)` (`unbound)`
-    Move to beginning of the line containing the specified mark.
-
-- `up-line` `(unbound)` `(unbound)` `(unbound)`
-    Move up a line in the buffer.
-
 
 ----
 ## History Control
@@ -192,10 +179,6 @@ The notation is as follows:
 - `down-history` `(unbound)` `(^N)` `(unbound)`
     Move to the next event in the history list.
 
-- `history-beginning-search-backward`
-    Search backward in the history for a line beginning with the current line up to the cursor. 
-    This leaves the cursor in its original position.
-
 - `end-of-buffer-or-history` `(ESC->)` (`unbound)` `(unbound)`
     Move to the end of the buffer, or if already there, move to the last event in the history list.
 
@@ -204,6 +187,10 @@ The notation is as follows:
 
 - `end-of-history`
     Move to the last event in the history list. 
+
+- `history-beginning-search-backward`
+    Search backward in the history for a line beginning with the current line up to the cursor. 
+    This leaves the cursor in its original position.
 
 - `history-incremental-search-backward` `(^R ^Xr)` `(unbound)` `(unbound)`
     Search backward incrementally for a specified string. The search is case-insensitive if the search string does not have uppercase 
@@ -233,10 +220,11 @@ The notation is as follows:
     letters and no numeric argument was given. The string may begin with ‘^’ to anchor the search to the beginning of the line. 
     The functions available in the mini-buffer are the same as for history-incremental-search-backward.
 
+- `history-search-backward` `(ESC-P ESC-p)` `(unbound)` `(unbound)`
+    Search backward in the history for a line beginning with the first word in the buffer.
+
 - `history-search-forward` `(ESC-N ESC-n)` `(unbound)` `(unbound)`
     Search forward in the history for a line beginning with the first word in the buffer.
-    If called from a function by the zle command with arguments, the first argument is taken 
-    as the string for which to search, rather than the first word in the buffer.
 
 - `infer-next-history` `(^X^N)` `(unbound)` `(unbound)`
     Search in the history list for a line matching the current one and fetch the event following it.
@@ -244,21 +232,16 @@ The notation is as follows:
 - `up-line-or-history` `(^P ESC-[A)` `(k)` `(ESC-[A)`
     Move up a line in the buffer, or if already at the top line, move to the previous event in the history list.
 
-- `vi-up-line-or-history` `(unbound)` `(-)` `(unbound)`
-    Move up a line in the buffer, or if already at the top line, move to the previous event in the history list. 
-    Then move to the first non-blank character on the line.
-
-- `up-line-or-search`
-    Move up a line in the buffer, or if already at the top line, search backward in the history for a line 
-    beginning with the first word in the buffer. If called from a function by the zle command with arguments, 
-    the first argument is taken as the string for which to search, rather than the first word in the buffer.
-
 - `up-history` `(unbound)` `(^P)` `(unbound)`
     Move to the previous event in the history list.
 
 - `history-beginning-search-forward`
     Search forward in the history for a line beginning with the current line up to the cursor. 
     This leaves the cursor in its original position.
+ 
+- `history-autosuggest-insert` `(unbound)` `(l)` `(unbound)`
+    If `historyAutosuggest` is enabled in the configuration (fish-style autosuggestions), insert remainder of the history line.
+
 
 ----
 ## Modifying Text
@@ -274,9 +257,6 @@ The notation is as follows:
 
 - `vi-backward-delete-char` `(unbound)` `(X)` `(^H)`
     Delete the character behind the cursor, without changing lines. 
-
-- `backward-delete-word`
-    Delete the word behind the cursor.
 
 - `backward-kill-line`
     Kill from the beginning of the line to the cursor position.
@@ -306,7 +286,7 @@ The notation is as follows:
 - `copy-prev-word` `(ESC-^_)` `(unbound)` `(unbound)`
     Duplicate the word to the left of the cursor.
 
-- `copy-prev-shell-word`
+- `copy-prev-shell-word` `(ESC-[m)` `(unbound)` `(unbound)`
     Like copy-prev-word, but the word is found by using shell parsing, whereas copy-prev-word looks for blanks. 
     This makes a difference when the word is quoted and contains spaces.
 
@@ -348,7 +328,7 @@ The notation is as follows:
 - `vi-kill-eol` `(unbound)` `(D)` `(unbound)`
     Kill from the cursor to the end of the line.
 
-- `kill-region`
+- `kill-region` `(ESC-[w)` `(unbound)` `(unbound)`
     Kill from the cursor to the mark.
 
 - `kill-buffer` `(^X^K)` `(unbound)` `(unbound)`
@@ -375,7 +355,7 @@ The notation is as follows:
     Insert the contents of the kill buffer after the cursor.
 
 - `quote-line` `(ESC-’)` (`unbound)` `(unbound)`
-    Quote the current line; that is, put a ‘’’ character at the beginning and the end, and convert all ‘’’ characters to ‘’\’’’.
+    Quote the current line; that is, put a ‘’’ character at the beginning and the end. 
 
 - `quote-region` `(ESC-")` (`unbound)` `(unbound)`
     Quote the region from the cursor to the mark.
@@ -385,9 +365,6 @@ The notation is as follows:
 
 - `vi-replace-chars` `(unbound)` `(r)` `(unbound)`
     Replace the character under the cursor with a character read from the keyboard.
-
-- `self-insert` `(printable characters)` `(unbound)` `(printable characters and some control characters)`
-    Insert a character into the buffer at the cursor position.
 
 - `vi-substitute` `(unbound)` `(s)` `(unbound)`
     Substitute the next character(s).
@@ -419,6 +396,17 @@ The notation is as follows:
 - `vi-yank-whole-line` `(unbound)` `(Y)` `(unbound)`
     Copy the current line into the kill buffer.
 
+- `switch-keyword` `(^A)`|`(^X)` `(^A)`|`(^X)` `(unbound)`
+  Modifies the current word under the cursor. Currently can only be bound to `Ctrl-A` and `Ctrl-X`.
+  If `CtrlA`, will increment the word, if `CtrlX` will decrement it. The command supports digits
+  arguments (vi iterations in Vim mode), and will perform the increment n-arg times (can be negative).
+
+  The following word types can be incremented/decremented:
+    - Booleans: `true`|`false`, `t`|`f`, `on`|`off`, `yes`|`no`, `y`|`n`.
+    - Operators: `&&`|`||`, `++`|`--`, `==`|`!=`, `===`| `!==`, `+`| `-`, `-`| `*`, `*`| `/`, `/`| `+`, `and`| `or`.
+    - Hex digits `0xDe` => `0xdf`, `0xdE` => `0xDF`, `0xde0` => `0xddf`, `0xffffffffffffffff` => `0x0000000000000000`.
+    - Binary digits: `0b1` => `0b10`, `0B0` => `0B1`, etc.
+    - Integers. 
 
 ----
 ## Arguments
@@ -434,59 +422,79 @@ The notation is as follows:
 ----
 ## Completion
 
-- `accept-and-menu-complete`
+The widget notation in this section, varies:
+    - If `[M]` appears after the widget name, only one bind is shown, because used in the `menucomplete` local keymap.
+    - Otherwise, the classic notation applies: this is where widgets actually start a completion action/menu.
+
+- `accept-and-menu-complete` `[M]` `(^@)` `(unbound)` `(^@)`
     In a menu completion, insert the current completion into the buffer, and advance to the next possible completion.
+
+- `accept-completion-or-line` `[M]` 
+    In a menu completion, if a candidate is selected, accept it (insert it in the line), and exit the completion menu.
+    If no completion is selected, accept the line. This widget has been added because many people use shell settings where
+    they need to hit `Enter` to accept the completion, then `Enter` again to accept the line.
 
 - `complete-word`
     Attempt completion on the current word.
 
-- `delete-char-or-list` `(^D)` `(unbound)` `(unbound)`
+- `delete-char-or-list` 
     Delete the character under the cursor. If the cursor is at the end of the line, list possible completions for the current word.
 
-- `expand-cmd-path`
-    Expand the current command to its full pathname.
+- `expand-or-complete`
+    Currently identical to `complete-word`: expansion is not supported.
 
-- `expand-or-complete` `(TAB)` `(unbound)` `(TAB)`
-    Attempt shell expansion on the current word. If that fails, attempt completion.
-
-- `expand-or-complete-prefix`
-    Attempt shell expansion on the current word up to cursor.
-
-- `expand-history` `(ESC-space ESC-!)` (`unbound)` `(unbound)`
-    Perform history expansion on the edit buffer.
-
-- `expand-word` `(^X*)` (`unbound)` `(unbound)`
-    Attempt shell expansion on the current word.
-
-- `list-choices` `(ESC-^D)` `(^D =)` (^`D)`
+- `list-choices` `(ESC-^D)` `(unbound)` `(unbound)`
     List possible completions for the current word.
 
-- `list-expand` `(^Xg ^XG)` `(^G)` `(^G)`
-    List the expansion of the current word.
-
-- `magic-space`
-    Perform history expansion and insert a space into the buffer. This is intended to be bound to space.
-
-- `menu-complete`
+- `menu-complete` `(TAB)` `(unbound)` `(TAB)`
     Like complete-word, except that menu completion is used.
 
-- `menu-expand-or-complete`
-    Like expand-or-complete, except that menu completion is used.
+- `menu-expand-or-complete` 
+    Like expand-or-complete, except that menu completion is used. Therefore currently identical to `menu-complete`.
 
-- `reverse-menu-complete`
+- `menu-incremental-search` `[M]` `(^F)`
+    In a menu completion (wether a candidate is selected or not), start incremental-search (fuzzy search) on the results.
+    Search backward incrementally for a specified string. The search is case-insensitive if the search string does not have uppercase 
+    letters and no numeric argument was given. The string may begin with ‘^’ to anchor the search to the beginning of the line. 
+    A restricted set of editing functions is available in the mini-buffer. Keys are looked up in the special isearch keymap, 
+    On each change in the mini-buffer, any currently selected candidate is dropped from the line and the menu.
+    An interrupt signal, as defined by the stty setting, will stop the search and go back to the original line. 
+      
+    Valid incremental-search widgets:
+    * accept-and-hold
+    * accept-and-infer-next-history
+    * accept-line
+    * accept-line-and-down-history
+    * backward-delete-char
+    * vi-backward-delete-char
+    * accept-search
+    * backward-delete-word
+    * backward-kill-word
+    * vi-backward-kill-word
+    * clear-screen
+    * history-incremental-search-backward
+    * history-incremental-search-forward
+    * vi-cmd-mode
+
+- `reverse-menu-complete` `[M]` `(^[[Z)`
     Perform menu completion, like menu-complete, except that if a menu completion 
     is already in progress, move to the previous completion rather than the next.
 
-- `end-of-list`
-    When a previous completion displayed a list below the prompt, 
-    this widget can be used to move the prompt below the list.
+- `menu-complete-next-tag` `[M]` `(^[[1;5B)`
+    In a menu completion, if there are several tags of completions, go to the first result of the next tag.
+
+- `menu-complete-prev-tag` `[M]` `(^[[1;5A)`
+    In a menu completion, if there are several tags of completions, go to the first result of the previous tag.
+
+- `vi-registers-complete` `(^[[Z)` `(unbound)` `(^[[Z)`
+    Open a completion menu (similar to `menu-complete`) with all currently populated Vim registers.
 
 
 ----
 ## Miscellaneous
 
 - `accept-and-hold` `(ESC-A ESC-a)` `(unbound)` `(unbound)`
-    Push the contents of the buffer on the buffer stack and execute it.
+    Accept the current input line (execute it) and keep it as the buffer on the next readline loop. 
 
 - `accept-and-infer-next-history`
     Execute the contents of the buffer. Then search the history list for a line matching the current one and push the event following onto the buffer stack.
@@ -525,10 +533,10 @@ The notation is as follows:
     Incrementally redo undone text modifications.
 
 - `visual-mode` `(unbound)` `(v)` `(unbound)`
-    Toggle vim-style visual selection mode. If line-wise visual mode is currently enabled then it is changed to being character-wise.
+    Toggle vim-style visual selection mode. 
 
 - `visual-line-mode` `(unbound)` `(V)` `(unbound)`
-    Toggle vim-style line-wise visual selection mode. If character-wise visual mode is currently enabled then it is changed to being line-wise.
+    Toggle vim-style line-wise visual selection mode.
 
 - `vi-digit-or-beginning-of-line` `(unbound)` `(0)` `(unbound)`
     If the last command executed was a digit as part of an argument, continue the argument. Otherwise, execute vi-beginning-of-line.
@@ -542,20 +550,21 @@ They are a feature of the vim text editor and so are primarily intended for use 
 However, they can also be used from vi-insert or emacs mode. Key bindings listed below apply to the viopp and visual keymaps.
 
 - `select-a-blank-word` `(aW)`
-    Select a word including adjacent blanks, where a word is defined as a series of non-blank characters. With a numeric argument, multiple words will be selected.
+    Select a word including adjacent blanks, where a word is defined as a series of non-blank characters.
 
 - `select-a-shell-word` `(aa)`
     Select the current command argument applying the normal rules for quoting.
 
 - `select-a-word` `(aw)`
-    Select a word including adjacent blanks, using the normal vi-style word definition. With a numeric argument, multiple words will be selected.
+    Select a word including adjacent blanks, using the normal vi-style word definition.
 
 - `select-in-blank-word` `(iW)`
-    Select a word, where a word is defined as a series of non-blank characters. With a numeric argument, multiple words will be selected.
+    Select a word, where a word is defined as a series of non-blank characters.
 
 - `select-in-shell-word` `(ia)`
-    Select the current command argument applying the normal rules for quoting. If the argument begins and ends with matching quote characters, these are not included in the selection.
+    Select the current command argument applying the normal rules for quoting. 
+    If the argument begins and ends with matching quote characters, these are not included in the selection.
 
 - `select-in-word` `(iw)`
-    Select a word, using the normal vi-style word definition. With a numeric argument, multiple words will be selected.
+    Select a word, using the normal vi-style word definition. 
 
