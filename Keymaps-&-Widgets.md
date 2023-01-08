@@ -20,12 +20,12 @@ If you instead want to know how to configure your readline instance, check the [
 ----
 # Keymaps 
 
-As explained in the README, the readline library model is strongly influenced by the Z-Shell architecture,
+As explained in the `README`, the readline library model is strongly influenced by the Z-Shell architecture,
 which rests on a local (potentially empty) and a main keymap against which to test the keys input by the user.
 
-This model is quite powerful and efficient, as it allows efficient combinatory use of various line editing
-widgets, with a pretty reliable fallback behavior, as well as a strong integration and support of completion
-actions, incremental search, history control, etc.
+This model is quite powerful and efficient, as it allows for combinatory use of various line editing widgets, 
+with a pretty reliable fallback behavior, as well as a strong integration and support of completion actions, 
+incremental search, history control, etc.
 
 ## Available keymaps 
 
@@ -422,11 +422,11 @@ The notation is as follows:
 ----
 ## Completion
 
-The widget notation in this section, varies:
-    - If `[M]` appears after the widget name, only one bind is shown, because used in the `menucomplete` local keymap.
-    - Otherwise, the classic notation applies: this is where widgets actually start a completion action/menu.
+The widget notation in this section varies slightly:
+    If `[M]` appears after the widget name, only one bind is shown, because used in the `menucomplete` local keymap.
+    Otherwise, the classic notation applies: this is where widgets actually start a completion action/menu.
 
-- `accept-and-menu-complete` `[M]` `(^@)` `(unbound)` `(^@)`
+- `accept-and-menu-complete` `[M]` 
     In a menu completion, insert the current completion into the buffer, and advance to the next possible completion.
 
 - `accept-completion-or-line` `[M]` 

@@ -19,11 +19,11 @@ This is because:
 
 
 ## Configuration areas
-The configuration allows you to configure grossly those areas:
+The configuration allows you to configure grossly these overall areas:
 - Cursor styles for the various keymap input modes (Vim modes, and Emacs)
-- Keymaps for each available keymap (see [here](./Keymaps-&-Widgets) for a list of keymaps and widgets)
+- Keybinds for each available keymap (see [here](./Keymaps-&-Widgets) for a list of keymaps and widgets)
 - Completion behavior.
-- Prompt behavior.
+- Some elements of prompt behavior.
 - History behavior and autosuggestions.
 
 

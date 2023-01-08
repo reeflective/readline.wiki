@@ -67,3 +67,8 @@ For this, the following method is given:
 ```go
 func (rl *Instance) Log(msg string, args ...interface{})
 ```
+
+### Demo
+The following shows a ticker printing 6 notification messages: the first 5 with the 
+`LogTransient()` function, and the last one with `Log()`.
+![prompts](https://github.com/reeflective/readline/blob/assets/logging.gif)

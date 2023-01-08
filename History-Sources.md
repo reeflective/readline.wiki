@@ -1,6 +1,6 @@
 
 Each newly created readline instance will use a `MemoryHistory` history source, which
-does not save accepted lines any where, and is wiped when the application exits.
+does not save accepted lines on the filesystem, and wiped when the application exits.
 
 Additionally, the instance supports an arbitrary number of different history sources
 to be bound and used: see below for the list of widgets available for this.
@@ -26,8 +26,8 @@ shell.AddHistorySource("app history", history)
 You can also one or more sources by name. If the call is made without names,
 all history sources are removed.
 ```go
-    shell.DeleteHistorySource()                                     // Delete all sources
-    shell.DeleteHistorySource("local history", "another history")   // Or some of them
+shell.DeleteHistorySource()                                     // Delete all sources
+shell.DeleteHistorySource("local history", "another history")   // Or some of them
 ```
 
 (By default, readline allows you to cycle through history sources when completing/searching

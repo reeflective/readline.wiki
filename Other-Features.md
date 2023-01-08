@@ -26,6 +26,5 @@ SyntaxCompleter func(line []rune, cursor int) ([]rune, int)
 As its documentation says, the function should return an updated version of the line, 
 and the new cursor position (which should generally not change)
 
-Note that the shell already supports automatic insertion of matching quotes and brackets
-by default. Therefore this function should be seldom used, and might even disappear in 
-a future release.
+Note that the shell already supports automatic deletion of matching quotes and brackets by default. 
+Therefore this function should be seldom used, and might even disappear in a future release.
