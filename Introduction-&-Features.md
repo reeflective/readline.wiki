@@ -10,10 +10,11 @@ Some might lack an advanced completion system, hint/UI interfaces, cross-platfor
 powerful prompt support, or even might have taken architectural decisions preventing
 them to fully and correctly implement Emacs/Vim editing modes.
 
-Additionally, none of these libraries make use of a configuration file to let users
-use their preferred bindings (be it for editing or completion/search behavior) or
-other specific preferences that are quite personal to each one.
+## Original readline compatiblity
 
+The library is also based on the universal `.inputrc` configuration file, used by the `readline` library.
+Therefore, all readline commands and configuration options are supported. These have been augmented
+with additional commands and options (Vim commands & modes, completion/history control, display settings).
 
 ## Aims and choices of this package
 
