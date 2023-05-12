@@ -1,14 +1,15 @@
 
-This page lists the various widgets for the readline library, and gives explanations for its keymap model.
-If you instead want to know how to configure your readline instance, check the [configuration file](./Configuration-File) page.
+This page lists the various commands for the readline library, and gives explanations for its keymap model.
 
 # Table of Contents
 
 - [Table of Contents](#table-of-contents)
 - [Keymaps](#keymaps)
-    - [Available keymaps](#available-keymaps)
     - [How keymaps work](#how-keymaps-work)
-- [Widgets](#widgets)
+        - [Available keymaps](#available-keymaps)
+        - [Key dispatch & matching](#key-dispatch--matching)
+        - [Example](#example)
+- [Commands](#commands)
     - [Movement](#movement)
     - [History Control](#history-control)
     - [Modifying Text](#modifying-text)
@@ -23,41 +24,45 @@ If you instead want to know how to configure your readline instance, check the [
 As explained in the `README`, the readline library model is strongly influenced by the Z-Shell architecture,
 which rests on a local (potentially empty) and a main keymap against which to test the keys input by the user.
 
-This model is quite powerful and efficient, as it allows for combinatory use of various line editing widgets, 
+This model is quite powerful and efficient, as it allows for combinatory use of various line editing commands, 
 with a pretty reliable fallback behavior, as well as a strong integration and support of completion actions, 
 incremental search, history control, etc.
-
-## Available keymaps 
-
-Initially, there are 5 **editing** keymaps:
-* `emacs` - EMACS emulation 
-* `viins` - Vim insert mode 
-* `vicmd` - Vim command/normal mode 
-* `viopp` - Vim operator pending 
-* `visual` - Vim selection active 
-
-Additionally, two other keymaps:
-* `isearch` - Incremental search mode, used either for history or tab completion results incremental search (eg. fuzzy search).
-* `menuselect` - Completion keymap, active when the user asks for completions.
 
 ## How keymaps work
 
 The shell has a `local` keymap (empty by default) and a `main` keymap (never empty):
-- `local`: can be `viopp`, `visual`, `isearch` or `menuselect`.
-- `main`: can be `emacs`, `viins` or `vicmd`.
+- `local`: can be `vi-opp`, `vi-visual`, `isearch` or `menu-select`.
+- `main`: can be `emacs-*`, `vi-insert` or `vi-command`.
 
+### Available keymaps 
+Initially, there are 8 **editing** keymaps:
+* `emacs` - EMACS emulation 
+* `emacs-standard` - Alias for `emacs` 
+* `emacs-ctlx` - Subset of the `emacs` keymap, containing `Ctrl-X`-based binds 
+* `emacs-meta` - Subset of the `emacs` keymap, containing `Meta-key`-based binds 
+* `vi-insert` - Vim insert mode 
+* `vi` - Vim command/normal mode (aliases `vi-move`, `vi-command`)
+* `vi-opp` - Vim operator pending 
+* `vi-visual` - Vim visual selection
+
+Additionally, two other keymaps:
+* `isearch` - Incremental search mode, used either for history or tab completion results incremental search (eg. fuzzy search).
+* `menu-select` - Completion keymap, active when the user asks for completions.
+
+### Key dispatch & matching
 When a user enters a key, it is first tested against the local keymap. If the key matches one of the binds, and that no
-other widgets in the local keymap match this key by prefix, the widget is executed, and the shell goes back to read another key.
+other commands in the local keymap match this key by prefix, the widget is executed, and the shell goes back to read another key.
 
 When no widget is matched in the `local` keymap (or if it's empty), the same process happens in the `main` keymap.
 When no keys are matched here either, the key is litteraly inserted in the command line.
 
-The readline library does _not_ make use of timeouts to read keys and match widgets against them: when a given key
-matches one widget bind exactly, but also one or more other widgets by prefix, the perfectly matched widget is
+The readline library does _not_ make use of timeouts to read keys and match commands against them: when a given key
+matches one widget bind exactly, but also one or more other commands by prefix, the perfectly matched widget is
 stored, and the shell reads another key. If the aggregate keys match a widget, it will be executed, and the one
 saved previously is dropped. Otherwise, if the keys don't match anything, the saved widget is executed with the
 second key passed as argument to it.
 
+### Example
 An example is the `vaW` combination in Vim mode. Here is the process explained step by step:
 - User enters `v`: the shell enters Visual mode.
 - User enters `a`: the `vi-select-surround` widget matches exactly, but `select-a-word`, `select-in-word`, etc. 
@@ -70,10 +75,10 @@ An example is the `vaW` combination in Vim mode. Here is the process explained s
   
 
 ----
-# Widgets
+# Commands 
 
-Conformingly to its inspirations, the following list of widgets, descriptions and default keybinds have been 
-directly copied from the [Z-Shell ZLE manual page](https://zsh.sourceforge.io/Doc/Release/Zsh-Line-Editor.html#Zsh-Line-Editor). The non-implemented widgets have been removed from the list, 
+Conformingly to its inspirations, the following list of commands, descriptions and default keybinds have been 
+directly copied from the [Z-Shell ZLE manual page](https://zsh.sourceforge.io/Doc/Release/Zsh-Line-Editor.html#Zsh-Line-Editor). The non-implemented commands have been removed from the list, 
 new ones have been added, and descriptions adapted where the behavior differs.
 
 The notation is as follows:
@@ -199,7 +204,7 @@ The notation is as follows:
     and if not found there in the main keymap (note that by default the isearch keymap is empty). 
     An interrupt signal, as defined by the stty setting, will stop the search and go back to the original line. 
 
-    Valid incremental-search widgets:
+    Valid incremental-search commands:
     * accept-and-hold
     * accept-and-infer-next-history
     * accept-line
@@ -424,7 +429,7 @@ The notation is as follows:
 
 The widget notation in this section varies slightly:
     If `[M]` appears after the widget name, only one bind is shown, because used in the `menucomplete` local keymap.
-    Otherwise, the classic notation applies: this is where widgets actually start a completion action/menu.
+    Otherwise, the classic notation applies: this is where commands actually start a completion action/menu.
 
 - `accept-and-menu-complete` `[M]` 
     In a menu completion, insert the current completion into the buffer, and advance to the next possible completion.
@@ -460,7 +465,7 @@ The widget notation in this section varies slightly:
     On each change in the mini-buffer, any currently selected candidate is dropped from the line and the menu.
     An interrupt signal, as defined by the stty setting, will stop the search and go back to the original line. 
       
-    Valid incremental-search widgets:
+    Valid incremental-search commands:
     * accept-and-hold
     * accept-and-infer-next-history
     * accept-line
