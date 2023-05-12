@@ -14,13 +14,13 @@ custom binds, macros and options.
 Note that the list of default binds at the end of this original documentation is slightly
 different from the default binds of this library, as functionality has been enhanced.
 
-The rest of this page is aimed at developpers. Users should directly go to [the binds page](./Keymaps-&-Widgets.md).
+The rest of this page is aimed at developers. Users should directly go to [the binds page](./Keymaps-&-Widgets.md).
 
 
 ## Loading configurations
 
 At startup, any program using readline will read the user `~/.inputrc` file, or if not found
-the system one, `/etc/inputrc`. It is however possible for developpers to access the loaded
+the system one, `/etc/inputrc`. It is however possible for developers to access the loaded
 configuration from the shell API, and to modify it freely (even replacing it altogether,
 although this is neither really practical nor recommended).
 
@@ -28,6 +28,19 @@ To access the configuration:
 ```go
 shell := readline.NewShell()
 config := shell.Config
+```
+Developers will want to use readline for an application, which will have a name.
+The library thus enables them to pass this name when creating the shell instance,
+so that any app-specific binds/options will be parsed/setup accordingly:
+```go
+appName := "teleport"
+
+// Creating the shell with this name
+shell := readline.NewShell(inputrc.WithName(appname)...)
+
+// Or adding it later and re-reading the inputrc file (not recommended)
+shell.Opts = append(shell.Options, inputrc.WithName(appname))
+shell.Config.ReadFile("~/.inputrc")
 ```
 
 ### Global options
