@@ -2,7 +2,7 @@
 ----
 * [Introduction](./Introduction-&-Features)
 * [Configuration file](./Configuration-File)
-* [Keymaps & Widgets](./Keymaps-&-Widgets)
+* [Keymaps & Commands](./Keymaps-&-Commands)
 * [Default Binds & Options](./Default-Binds-&-Options)
 * [Prompts](./Prompts)
 * [History Sources](./History-Sources)

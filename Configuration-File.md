@@ -14,7 +14,7 @@ custom binds, macros and options.
 Note that the list of default binds at the end of this original documentation is slightly
 different from the default binds of this library, as functionality has been enhanced.
 
-The rest of this page is aimed at developers. Users should directly go to [the binds page](./Keymaps-&-Widgets.md).
+The rest of this page is aimed at developers. Users should directly go to [the binds page](./Keymaps-&-Commands).
 
 
 ## Loading configurations

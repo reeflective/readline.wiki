@@ -1,5 +1,7 @@
 
 This page lists the various commands for the readline library, and gives explanations for its keymap model.
+- If you want to see the list of default binds per keymap, see [this page](./Default-Binds-&-Options).
+- If you want to learn more about `.inputrc` files, see [this page](https://man7.org/linux/man-pages/man3/readline.3.html).
 
 # Table of Contents
 
