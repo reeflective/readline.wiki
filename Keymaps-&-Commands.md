@@ -21,7 +21,6 @@ This page lists the various commands for the readline library, and gives explana
         <li><a href="#macros">Macros</a></li>
         <li><a href="#history-control">History Control</a></li>
         <li><a href="#completion">Completion</a></li>
-        <li><a href="#macros-1">Macros</a></li>
         <li><a href="#miscellaneous">Miscellaneous</a></li>
         <li><a href="#text-objects">Text Objects</a></li>
     </ul></li>
@@ -661,8 +660,6 @@ The notation is as follows :
 - `vi-registers-complete`
     Open a completion menu (similar to `menu-complete`) with all currently populated Vim registers.
 
-----
-## Macros 
 
 ----
 ## Miscellaneous
