@@ -23,10 +23,11 @@
     </ul></li>
     <li><a href="./Keymaps-&-Commands#commands">Commands</a><ul>
         <li><a href="./Keymaps-&-Commands#movement">Movement</a></li>
-        <li><a href="./Keymaps-&-Commands#history-control">History Control</a></li>
         <li><a href="./Keymaps-&-Commands#modifying-text">Modifying Text</a></li>
         <li><a href="./Keymaps-&-Commands#arguments">Arguments</a></li>
+        <li><a href="./Keymaps-&-Commands#history-control">History Control</a></li>
         <li><a href="./Keymaps-&-Commands#completion">Completion</a></li>
+        <li><a href="./Keymaps-&-Commands#macros">Macros</a></li>
         <li><a href="./Keymaps-&-Commands#miscellaneous">Miscellaneous</a></li>
         <li><a href="./Keymaps-&-Commands#text-objects">Text Objects</a></li>
     </ul></li>
@@ -37,18 +38,18 @@
 <summary>Default Binds & Options</summary>
 <ul>
     <li><a href="./Default-Binds-&-Options#options">Options</a></li>
-    <li><a href="./Default-Binds-&-Options#emacs-keymaps">Emacs keymaps</a><ul>
+    <li><a href="./Default-Binds-&-Options#emacs">Emacs keymaps</a><ul>
         <li><a href="./Default-Binds-&-Options#emacs-standard">Emacs standard</a></li>
         <li><a href="./Default-Binds-&-Options#emacs-meta">Emacs Meta</a></li>
         <li><a href="./Default-Binds-&-Options#emacs-ctrlx">Emacs CtrlX</a></li>
     </ul></li>
-    <li><a href="./Default-Binds-&-Options#vim-keymaps">Vim keymaps</a><ul>
+    <li><a href="./Default-Binds-&-Options#vim">Vim</a><ul>
         <li><a href="./Default-Binds-&-Options#insert">Insert</a></li>
         <li><a href="./Default-Binds-&-Options#command">Command</a></li>
         <li><a href="./Default-Binds-&-Options#visual">Visual</a></li>
         <li><a href="./Default-Binds-&-Options#operator-pending">Operator Pending</a></li>
     </ul></li>
-    <li><a href="./Default-Binds-&-Options#completion--isearch-keymaps">Completion & Isearch keymaps</a><ul>
+    <li><a href="./Default-Binds-&-Options#completion--isearch">Completion & Isearch</a><ul>
         <li><a href="./Default-Binds-&-Options#menu-select">Menu-Select</a></li>
         <li><a href="./Default-Binds-&-Options#incremental-search">Incremental Search</a></li>
         <li><a href="./Default-Binds-&-Options#non-incremental-search">Non-incremental Search</a></li>

@@ -1,3 +1,14 @@
+# Table of Contents
+
+<details>
+<summary>Click to expand Table of Contents</summary>
+<ul>
+        <li><a href="#table-of-contents">Table of Contents</a></li>
+        <li><a href="#registers">Registers</a></li>
+        <li><a href="#text-objects-examples">Text objects (examples)</a></li>
+    </ul></li>
+</ul>
+</details>
 
 This readline library probably offers the most complete Vim edition mode out there.
 If you want to configure keybinds for each keymap, see the [configuration](https://github.com/reeflective/readline/tree/master/readline.yml) and the [widgets](./Keymaps-&-Widgets).

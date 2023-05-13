@@ -21,10 +21,11 @@
     </ul></li>
     <li><a href="./Keymaps-&-Commands#commands">Commands</a><ul>
         <li><a href="./Keymaps-&-Commands#movement">Movement</a></li>
-        <li><a href="./Keymaps-&-Commands#history-control">History Control</a></li>
         <li><a href="./Keymaps-&-Commands#modifying-text">Modifying Text</a></li>
         <li><a href="./Keymaps-&-Commands#arguments">Arguments</a></li>
+        <li><a href="./Keymaps-&-Commands#history-control">History Control</a></li>
         <li><a href="./Keymaps-&-Commands#completion">Completion</a></li>
+        <li><a href="./Keymaps-&-Commands#macros">Macros</a></li>
         <li><a href="./Keymaps-&-Commands#miscellaneous">Miscellaneous</a></li>
         <li><a href="./Keymaps-&-Commands#text-objects">Text Objects</a></li>
     </ul></li>

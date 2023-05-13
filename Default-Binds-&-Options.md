@@ -218,7 +218,7 @@ new keymaps (Operator pending), or better in-code functionality.
     
 ### Command    
     
-"C-A"  switch-keyword    
+"C-A"  keyword-increase
 "C-D"  vi-eof-maybe    
 "C-E"  emacs-editing-mode    
 "C-G"  abort    
@@ -236,7 +236,7 @@ new keymaps (Operator pending), or better in-code functionality.
 "C-U"  unix-line-discard    
 "C-V"  quoted-insert    
 "C-W"  unix-word-rubout    
-"C-X"  switch-keyword    
+"C-X"  keyword-decrease
 "C-Y"  yank    
 "C-\_"  vi-undo    
 "M-<"  beginning-of-buffer-or-history    

@@ -1,3 +1,17 @@
+# Table of Contents
+
+<details>
+<summary>Click to expand Table of Contents</summary>
+<ul>
+        <li><a href="#table-of-contents">Table of Contents</a></li>
+        <li><a href="#prompt-handlers">Prompt handlers</a></li>
+        <li><a href="#logging-to-the-shell">Logging to the shell</a><ul>
+            <li><a href="#transient-log">Transient log</a></li>
+            <li><a href="#classic-prompt-log">Classic prompt log</a></li>
+            <li><a href="#demo">Demo</a></li>
+        </ul></li></ul></li>
+</ul>
+</details>
 
 Readline supports most of the prompts offered by [Oh-My-Posh](https://github.com/JanDeDobbeleer/oh-my-posh), namely:
 - `$PS1` - the primary prompt.
