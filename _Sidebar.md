@@ -4,12 +4,11 @@
 ### Users
 
 <details>
-<summary>Configuration File</summary>
+<summary>Options</summary>
 <ul>
-    <li><a href="./Configuration-File#loading-configurations">Loading configurations</a><ul>
-        <li><a href="./Configuration-File#global-options">Global options</a></li>
-        <li><a href="./Configuration-File#key-bindings">Key bindings</a></li>
-    </ul></li></ul></li>
+        <li><a href="./Options#introduction">Introduction</a></li>
+        <li><a href="./Options#options">Options</a></li>
+    </ul></li>
 </ul>
 </details>
 
@@ -92,6 +91,15 @@
 </ul>
 </details>
 
+<details>
+<summary>Configuration File</summary>
+<ul>
+    <li><a href="./Configuration-File#loading-configurations">Loading configurations</a><ul>
+    <li><a href="./Configuration-File#global-options">Global options</a></li>
+    <li><a href="./Configuration-File#key-bindings">Key bindings</a></li>
+    </ul></li></ul></li>
+</ul>
+</details>
 
 <details>
 <summary>History Sources</summary>

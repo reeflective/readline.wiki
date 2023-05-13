@@ -4,6 +4,9 @@ Some keymaps come with an additional explanations on their role.
 Note that the binds below are not in an `.inputrc`-compliant notation, 
 for the sake of conciseness and because the list below is the default.
 
+Note that the default options/binds is different from the ones 
+of the legacy readline library, as functionality has been enhanced.
+
 ## Options
 
 Some global options have not been implemented: so because they were not useful anymore (some completion ones),

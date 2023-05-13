@@ -1,23 +1,6 @@
 
-The `.inputrc` file is well established and known from bash users. For those unfamiliar,
-the inputrc is a user-wide configuration for specifying input keys behavior for legacy
-readline libraries.
 
-The `readline` library offers complete `.inputrc` support, for commands and options.
-A few number of options will however have no effect on this library, as some of them
-were not needed anymore. Each option/command not implemented will be signaled as such.
-
-For a tour of the original readline/inputrc documentation, see [here](https://man7.org/linux/man-pages/man3/readline.3.html).
-This page will help users not yet acquainted with `.inputrc` to setup their own and declare
-custom binds, macros and options.
-
-Note that the list of default binds at the end of this original documentation is slightly
-different from the default binds of this library, as functionality has been enhanced.
-
-The rest of this page is aimed at developers. Users should directly go to [the binds page](./Keymaps-&-Commands).
-
-
-## Loading configurations
+### Loading configurations
 
 At startup, any program using readline will read the user `~/.inputrc` file, or if not found
 the system one, `/etc/inputrc`. It is however possible for developers to access the loaded
