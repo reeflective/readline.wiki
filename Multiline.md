@@ -76,4 +76,3 @@ func acceptMultiline(line []rune) (accept bool) {
 	return true
 }
 ```
-
