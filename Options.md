@@ -48,13 +48,13 @@ Some options are specific to this library, in which case their name is followed 
       from the terminal's terminfo description.  A sample value
       might be "\e[0m".
 
-- `autocomplete` (Off)
+- `autocomplete` (Off)    
       Asynchronously and continuously display possible completions
       for the current word/cursor position, using the custom tab
       completion callback `TabCompleter`. Autocomplete is only
       triggered when at least one character is in the buffer.
 
-- `autopairs` (Off)
+- `autopairs` (Off)    
       If set to On, the shell will use builtin syntax completion
       for all "pair characters" (brackets/bracesparens/quotes):
       When inserting the opening character, the pair will be 
@@ -120,7 +120,7 @@ Some options are specific to this library, in which case their name is followed 
       equivalent when performing case-insensitive filename
       matching and completion.
 
-- `completion-prefix-display-length(0)`    
+- `completion-prefix-display-length` (0)  
       The length in characters of the common prefix of a list of
       possible completions that is displayed without
       modification.  When set to a value greater than zero,
@@ -210,7 +210,7 @@ Some options are specific to this library, in which case their name is followed 
       If set to On, tilde expansion is performed when readline
       attempts word completion.
 
-- `history-autosuggest` (Off)
+- `history-autosuggest` (Off)    
       If set to On, the shell will display the first history line
       matching the current buffer (searching backward) with a dim
       color. When such line is available, commands such as `forward-char`
@@ -321,7 +321,7 @@ Some options are specific to this library, in which case their name is followed 
       matches sorted horizontally in alphabetical order, rather
       than down the screen.
 
-- `prompt-transient` (Off)
+- `prompt-transient` (Off)    
       If set to On and if the shell has a registered transient
       prompt function (`shell.Prompt.Transient(func() string)`),
       each readline call loop will redisplay the prompt
@@ -365,7 +365,7 @@ Some options are specific to this library, in which case their name is followed 
       being completed, so portions of the word following the
       cursor are not duplicated.
 
-- `usage-hint-always` (Off)
+- `usage-hint-always` (Off)    
       If set to On, if the completions available at any given
       time include one more usage message hints, those will be
       displayed regardless of the number of completions.

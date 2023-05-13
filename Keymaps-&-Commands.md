@@ -15,7 +15,6 @@ This page lists the various commands for the readline library, and gives explana
         <li><a href="#example">Example</a></li>
     </ul></li>
     <li><a href="#commands">Commands</a><ul>
-        <li><a href="#"></a></li>
         <li><a href="#movement">Movement</a></li>
         <li><a href="#modifying-text">Modifying Text</a></li>
         <li><a href="#arguments">Arguments</a></li>
@@ -95,7 +94,8 @@ architecture and many of the latter's specific commands, several things should b
 The notation is as follows :
 - `widget-name` `(alias)` `[zsh name]`
     Description
-      
+
+
 ----
 ## Movement
 
