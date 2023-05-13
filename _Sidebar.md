@@ -1,7 +1,7 @@
 * [Home](https://github.com/maxlandon/readline/wiki)
 ----
 <details>
-<summary>Click to expand Table of Contents</summary>
+<summary>Introduction</summary>
 <ul>
         <li><a href="#table-of-contents">Table of Contents</a></li>
         <li><a href="#current-shell-libraries">Current shell libraries</a></li>
@@ -12,8 +12,9 @@
         </ul></li></ul></li>
 </ul>
 </details>
+
 <details>
-<summary>Click to expand Table of Contents</summary>
+<summary>Configuration File</summary>
 <ul>
         <li><a href="#table-of-contents">Table of Contents</a></li>
         <li><a href="#loading-configurations">Loading configurations</a><ul>
@@ -22,6 +23,7 @@
         </ul></li></ul></li>
 </ul>
 </details>
+
 * [Keymaps & Commands](./Keymaps-&-Commands)
 * [Default Binds & Options](./Default-Binds-&-Options)
 * [Prompts](./Prompts)
