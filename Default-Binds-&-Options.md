@@ -65,10 +65,10 @@ set `vi-ins-mode-string` `"[I]"`
 set `visible-stats` `off` \[NI]     
      
 
-## Emacs keymaps
+## Emacs 
 
 ### Emacs standard
-The emacs keymap is a combination of both `emacs-ctrlx` and `emacs-meta` keymaps below,
+The emacs keymap is a combination of both `emacs-ctlx` and `emacs-meta` keymaps below,
 but additionally includes/overwrites some of the binds by the list below:
 
 "C-@"  set-mark          
@@ -175,7 +175,7 @@ but additionally includes/overwrites some of the binds by the list below:
 "C-xC-o"  overwrite-mode     
 
 
-## Vim keymaps
+## Vim
 
 The various Vim keymaps have been significantly enhanced, either with new binds,
 new keymaps (Operator pending), or better in-code functionality.
@@ -381,7 +381,7 @@ This keymap is also a local keymap: all movement commands from the
 "k"   up-line    
 
 
-## Completion & Isearch keymaps
+## Completion & Isearch
 
 ### Menu-Select
 

@@ -3,6 +3,7 @@ This readline library probably offers the most complete Vim edition mode out the
 If you want to configure keybinds for each keymap, see the [configuration](https://github.com/reeflective/readline/tree/master/readline.yml) and the [widgets](./Keymaps-&-Widgets).
 
 This page gives additional explanations and details on features found in Vim modes.
+For Vim-style macro recording and execution, see the [Macros page](./Macros).
 
 ## Registers
 
@@ -26,3 +27,6 @@ An example sequence that should be familiar to Vim users:
     - Paste the buffer once in Insert mode: `CtrlY`
 
 You can also show and cycle through your current registers (as completions) with `Alt-Shift-R"` by default.
+
+
+## Text objects (examples)
