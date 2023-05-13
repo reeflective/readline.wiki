@@ -16,8 +16,8 @@ custom binds, macros and options.
 
 ## Options
 
-The following section describes the options that can be set in the `.inputrc` file.
-Legacy options not implemented have their names followed by '\[NI]'
+The following section describes the options that can be set in the `.inputrc` file.  
+Legacy options not implemented have their names followed by '\[NI]'.   
 Some options are specific to this library, in which case their name is followed by '\[S]'. 
 
 - `active-region-start-color`    
@@ -47,6 +47,24 @@ Some options are specific to this library, in which case their name is followed 
       that restores the terminal from standout mode, as obtained
       from the terminal's terminfo description.  A sample value
       might be "\e[0m".
+
+- `autocomplete` (Off)
+      Asynchronously and continuously display possible completions
+      for the current word/cursor position, using the custom tab
+      completion callback `TabCompleter`. Autocomplete is only
+      triggered when at least one character is in the buffer.
+
+- `autopairs` (Off)
+      If set to On, the shell will use builtin syntax completion
+      for all "pair characters" (brackets/bracesparens/quotes):
+      When inserting the opening character, the pair will be 
+      automatically inserted. When inserting the closing one,
+      and if the next character after the cursor is identical,
+      the cursor will jump over it instead of inserting a new one.
+      When deleting characters (with `backward-delete-char` or Vim
+      equivalent commands), if the character to delete is the
+      opening character of a pair and that its closer immediately
+      follows it, both characters will be removed from the line.
 
 - `bell-style` (audible) '\[NI]'    
       Controls what happens when readline wants to ring the
@@ -192,6 +210,14 @@ Some options are specific to this library, in which case their name is followed 
       If set to On, tilde expansion is performed when readline
       attempts word completion.
 
+- `history-autosuggest` (Off)
+      If set to On, the shell will display the first history line
+      matching the current buffer (searching backward) with a dim
+      color. When such line is available, commands such as `forward-char`
+      and `forward-word` (or their Vim equivalents) will have special
+      behavior. See the commands documentation for details.
+      This option indeed provides fish-like autosuggestions.
+
 - `history-preserve-point` (Off)    
       If set to On, the history code attempts to place point at
       the same location on each history line retrieved with
@@ -295,6 +321,14 @@ Some options are specific to this library, in which case their name is followed 
       matches sorted horizontally in alphabetical order, rather
       than down the screen.
 
+- `prompt-transient` (Off)
+      If set to On and if the shell has a registered transient
+      prompt function (`shell.Prompt.Transient(func() string)`),
+      each readline call loop will redisplay the prompt
+      transiently (that is, delete the current one, go above it, 
+      print the transient prompt and accepted line, and go below
+      before redisplaying the new prompt buffer).
+
 - `revert-all-at-newline` (Off)    
       If set to On, readline will undo all changes to history
       lines before returning when accept-line is executed.  By
@@ -330,6 +364,13 @@ Some options are specific to this library, in which case their name is followed 
       completion that match characters after point in the word
       being completed, so portions of the word following the
       cursor are not duplicated.
+
+- `usage-hint-always` (Off)
+      If set to On, if the completions available at any given
+      time include one more usage message hints, those will be
+      displayed regardless of the number of completions.
+      When set to Off, usage messages are only showed when there
+      are no available completions in the given context.
 
 - `vi-cmd-mode-string` ((cmd))    
       If the show-mode-in-prompt variable is enabled, this

@@ -38,7 +38,7 @@
 <summary>Default Binds & Options</summary>
 <ul>
     <li><a href="./Default-Binds-&-Options#options">Options</a></li>
-    <li><a href="./Default-Binds-&-Options#emacs">Emacs keymaps</a><ul>
+    <li><a href="./Default-Binds-&-Options#emacs">Emacs</a><ul>
         <li><a href="./Default-Binds-&-Options#emacs-standard">Emacs standard</a></li>
         <li><a href="./Default-Binds-&-Options#emacs-meta">Emacs Meta</a></li>
         <li><a href="./Default-Binds-&-Options#emacs-ctrlx">Emacs CtrlX</a></li>
@@ -94,10 +94,10 @@
 <details>
 <summary>Configuration File</summary>
 <ul>
-    <li><a href="./Configuration-File#loading-configurations">Loading configurations</a><ul>
-    <li><a href="./Configuration-File#global-options">Global options</a></li>
-    <li><a href="./Configuration-File#key-bindings">Key bindings</a></li>
-    </ul></li></ul></li>
+            <li><a href="./Configuration-File#loading-configurations">Loading configurations</a></li>
+            <li><a href="./Configuration-File#global-options">Global options</a></li>
+            <li><a href="./Configuration-File#key-bindings">Key bindings</a></li>
+        </ul></li></ul></li>
 </ul>
 </details>
 

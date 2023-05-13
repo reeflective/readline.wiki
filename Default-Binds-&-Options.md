@@ -19,7 +19,7 @@ set `active-region-start-color` `""`
 set `autocomplete` `off` \[S]     
 set `autopairs` `off` \[S]     
 set `bell-style` `none` \[NI]     
-set `bind-tty-special-chars` `off`     
+set `bind-tty-special-chars` `on`     
 set `blink-matching-paren` `off`     
 set `byte-oriented` `off`     
 set `colored-completion-prefix` `off`     
@@ -37,7 +37,7 @@ set `editing-mode` `emacs`
 set `emacs-mode-string` `@`     
 set `enable-bracketed-paste` `on` \[NI]     
 set `enable-keypad` `off` \[NI]     
-set `enable-meta-key` `on` \[NI]     
+set `enable-meta-key` `off` \[NI]     
 set `expand-tilde` `off` \[NI]     
 set `history-autosuggest` `off` \[S]     
 set `history-preserve-point` `off`     
@@ -52,7 +52,7 @@ set `mark-symlinked-directories` `on` \[NI]
 set `match-hidden-files` `on` \[NI]     
 set `menu-complete-display-prefix` `off`     
 set `meta-flag` `off`     
-set `output-meta` `on`     
+set `output-meta` `Off`     
 set `page-completions` `on` \[NI]     
 set `prefer-visible-bell` `on` \[NI]     
 set `print-completions-horizontally` `off`     
@@ -63,8 +63,8 @@ set `show-all-if-unmodified` `off` \[NI]
 set `show-mode-in-prompt` `off`     
 set `skip-completed-text` `off`     
 set `usage-hint-always` `off` \[S]     
-set `vi-cmd-mode-string` `"[N]"`     
-set `vi-ins-mode-string` `"[I]"`     
+set `vi-cmd-mode-string` `(cmd)`     
+set `vi-ins-mode-string` `(ins)`     
 set `visible-stats` `off` \[NI]     
      
 
