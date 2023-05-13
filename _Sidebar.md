@@ -57,9 +57,17 @@
 </details>
 
 <details>
+<summary>Macros</summary>
+<ul>
+        <li><a href="./Macros#emacs-mode">Emacs mode</a></li>
+        <li><a href="./Macros#vim-mode">Vim mode</a></li>
+    </ul></li></ul></li>
+</ul>
+</details>
+
+<details>
 <summary>Vim (additional features)</summary>
 <ul>
-        <li><a href="./Vim-Mode#table-of-contents">Table of Contents</a></li>
         <li><a href="./Vim-Mode#registers">Registers</a></li>
         <li><a href="./Vim-Mode#text-objects-examples">Text objects (examples)</a></li>
     </ul></li>
@@ -85,7 +93,6 @@
 <details>
 <summary>History Sources</summary>
 <ul>
-        <li><a href="./History-Sources#table-of-contents">Table of Contents</a></li>
         <li><a href="./History-Sources#file-based-command-history">File-based command history</a></li>
         <li><a href="./History-Sources#adding-and-removing-histories">Adding and removing histories</a></li>
         <li><a href="./History-Sources#custom-history-sources">Custom history sources</a></li>
@@ -105,7 +112,15 @@
 </ul>
 </details>
 
-* [Programmable Commands](./Programmable-Commands)
+<details>
+<summary>Programmable Commands</summary>
+<ul>
+        <li><a href="./Programmable-Commands#introduction">Introduction</a></li>
+        <li><a href="./Programmable-Commands#accessing-readline-components">Accessing readline components</a></li>
+        <li><a href="./Programmable-Commands#example">Example</a></li>
+    </ul></li>
+</ul>
+</details>
 
 <details>
 <summary>Completions & Hints</summary>
@@ -119,10 +134,24 @@
 </details>
 
 
+<details>
+<summary>Syntax Highlighting</summary>
+<ul>
+        <li><a href="./Syntax-Highlighting#builtin-highlighting">Builtin highlighting</a></li>
+        <li><a href="./Syntax-Highlighting#writing-the-callback">Writing the callback</a></li>
+    </ul></li>
+</ul>
+</details>
 
-* [Syntax Highlighting](./Syntax-Highlighting)
-* [Multiline support](./Multiline)
-* [Other features](./Other-Features)
+<details>
+<summary>Multiline support</summary>
+<ul>
+        <li><a href="./Multiline#writing-the-callback">Writing the callback</a></li>
+        <li><a href="./Multiline#example">Example</a></li>
+    </ul></li>
+</ul>
+</details>
+
 
 
 

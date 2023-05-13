@@ -34,3 +34,9 @@ We can also remove a callback like this:
 shell.DelEvent("^E", "viins")   // Remove from a specific keymap
 shell.DelEvent("^E")            // Remove from all keymaps
 ```
+
+### Introduction
+
+### Accessing readline components
+
+### Example
