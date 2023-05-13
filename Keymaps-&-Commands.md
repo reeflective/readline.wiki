@@ -5,29 +5,22 @@ This page lists the various commands for the readline library, and gives explana
 
 # Table of Contents
 
-<details>
-<summary>Click to expand Table of Contents</summary>
-<ul>
-    <li><a href="#table-of-contents">Table of Contents</a></li>
-    <li><a href="#keymaps">Keymaps</a><ul>
-        <li><a href="#available-keymaps">Available keymaps</a></li>
-        <li><a href="#key-dispatch--matching">Key dispatch & matching</a></li>
-        <li><a href="#example">Example</a></li>
-    </ul></li>
-    <li><a href="#commands">Commands</a><ul>
-        <li><a href="#movement">Movement</a></li>
-        <li><a href="#modifying-text">Modifying Text</a></li>
-        <li><a href="#arguments">Arguments</a></li>
-        <li><a href="#macros">Macros</a></li>
-        <li><a href="#history-control">History Control</a></li>
-        <li><a href="#completion">Completion</a></li>
-        <li><a href="#miscellaneous">Miscellaneous</a></li>
-        <li><a href="#text-objects">Text Objects</a></li>
-    </ul></li>
-</ul>
-</details>
+- [Table of Contents](#table-of-contents)
+- [Keymaps](#keymaps)
+    - [Available keymaps](#available-keymaps)
+    - [Key dispatch & matching](#key-dispatch--matching)
+    - [Example](#example)
+- [Commands](#commands)
+    - [Movement](#movement)
+    - [Modifying Text](#modifying-text)
+    - [Arguments](#arguments)
+    - [Macros](#macros)
+    - [History Control](#history-control)
+    - [Completion](#completion)
+    - [Miscellaneous](#miscellaneous)
+    - [Text Objects](#text-objects)
 
-----
+-----
 # Keymaps 
 
 As explained in the `README`, the readline library model is strongly influenced by the Z-Shell architecture,
