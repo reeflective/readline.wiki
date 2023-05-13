@@ -1,7 +1,6 @@
 
 Syntax highlighting support in readline is quite simple: 
 you only have to return a colored string, however you want it to be.
-
 Readline will deal with it as is, and will seamlessly add some highlighting
 on top of it for things like visual selection, blinking matching parens, etc.
 
@@ -72,7 +71,7 @@ import "github.com/alecthomas/chroma/quick"
 func highlighter(line []rune) string {
     var highlighted strings.Builder
 
-	err := quick.Highlight(&highlighter, string(input), "bash", "terminal16m", "xcode-dark")
+    err := quick.Highlight(&highlighter, string(input), "sql", "terminal16m", "xcode-dark")
     if err != nil {
         return string(line)
     }

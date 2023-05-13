@@ -48,31 +48,31 @@ a command to end with a semi-colon to be deemed complete and executable.
 
 Below is a slightly more complicated example still involving sh-like command strings.
 Here, the shell will not return the line for execution if the last word in the line is 
-a unterminated quoted word (single and/or double quotes)
+an unterminated quoted word (single and/or double quotes)
 
 ```go
 import "github.com/kballard/go-shellquote"
 
 func acceptMultiline(line []rune) (accept bool) {
-	// Errors are either: unterminated quotes, or unterminated escapes.
-	_, _, err := shellquote.Split(string(line), false)
-	if err == nil {
-		return true
-	}
+    // Errors are either: unterminated quotes, or unterminated escapes.
+    _, _, err := shellquote.Split(string(line), false)
+    if err == nil {
+        return true
+    }
 
-	switch err {
-	case unterminatedDoubleQuoteError, unterminatedSingleQuoteError:
-	    // Unterminated quotes: keep reading.
-		return false
+    switch err {
+    case shellquote.UnterminatedDoubleQuoteError, shellquote.UnterminatedSingleQuoteError:
+        // Unterminated quotes: keep reading.
+        return false
             
-	case unterminatedEscapeError:
+    case shellquote.UnterminatedEscapeError:
         // If there no are trailing spaces, keep reading.
         if len(line) > 0 && line[len(line)-1] == '\\' {
             return false
         }
         return true
-	}
+    }
 
-	return true
+    return true
 }
 ```
