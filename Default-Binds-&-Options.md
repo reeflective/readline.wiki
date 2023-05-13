@@ -1,6 +1,8 @@
 
-This page contains an `.inputrc`-compliant list of global options and binds for all keymaps.
-When a keymap needs additional explanations on its role, as small paragraph is added below the title.
+This page contains a list of global options and binds for all keymaps.
+Some keymaps come with an additional explanations on their role.
+Note that the binds below are not in an `.inputrc`-compliant notation, 
+for the sake of conciseness and because the list below is the default.
 
 ## Options
 
@@ -10,57 +12,57 @@ Some of those might be implemented in the future if the need arises.
 
 Notation: <set> `<option-name>` `<value>` \[NI/S] (\[NI]: not implemented, \[S]: specific to this library).
 
-set `active-region-start-color` `"\e[44m"`     
-set `autocomplete` `true` \[S]     
-set `autopairs` `true` \[S]     
+set `active-region-start-color` `""`     
+set `autocomplete` `off` \[S]     
+set `autopairs` `off` \[S]     
 set `bell-style` `none` \[NI]     
-set `bind-tty-special-chars` `false`     
-set `blink-matching-paren` `true`     
-set `byte-oriented` `false`     
-set `colored-completion-prefix` `true`     
-set `colored-stats` `false` \[NI]     
+set `bind-tty-special-chars` `off`     
+set `blink-matching-paren` `off`     
+set `byte-oriented` `off`     
+set `colored-completion-prefix` `off`     
+set `colored-stats` `off` \[NI]     
 set `comment-begin` `#`     
 set `completion-display-width` `-1`     
-set `completion-ignore-case` `false`     
-set `completion-map-case` `false`     
+set `completion-ignore-case` `off`     
+set `completion-map-case` `off`     
 set `completion-prefix-display-length` `0`     
 set `completion-query-items` `100`     
-set `convert-meta` `true`     
-set `disable-completion` `false`     
-set `echo-control-characters` `true`     
-set `editing-mode` `vi`     
+set `convert-meta` `off`     
+set `disable-completion` `off`     
+set `echo-control-characters` `on`     
+set `editing-mode` `emacs`     
 set `emacs-mode-string` `@`     
-set `enable-bracketed-paste` `true` \[NI]     
-set `enable-keypad` `false` \[NI]     
-set `enable-meta-key` `true` \[NI]     
-set `expand-tilde` `false` \[NI]     
-set `history-autosuggest` `true` \[S]     
-set `history-preserve-point` `false`     
+set `enable-bracketed-paste` `on` \[NI]     
+set `enable-keypad` `off` \[NI]     
+set `enable-meta-key` `on` \[NI]     
+set `expand-tilde` `off` \[NI]     
+set `history-autosuggest` `off` \[S]     
+set `history-preserve-point` `off`     
 set `history-size` `0`     
-set `horizontal-scroll-mode` `false` \[NI]     
-set `input-meta` `true`     
+set `horizontal-scroll-mode` `off` \[NI]     
+set `input-meta` `off`     
 set `keymap` `emacs`     
 set `keyseq-timeout` `50`     
-set `mark-directories` `true` \[NI]     
-set `mark-modified-lines` `false` \[NI]     
-set `mark-symlinked-directories` `true` \[NI]     
-set `match-hidden-files` `true` \[NI]     
-set `menu-complete-display-prefix` `true`     
-set `meta-flag` `true`     
-set `output-meta` `true`     
-set `page-completions` `true` \[NI]     
-set `prefer-visible-bell` `true` \[NI]     
-set `print-completions-horizontally` `false`     
-set `prompt-transient` `false` \[S]     
-set `revert-all-at-newline` `false`     
-set `show-all-if-ambiguous` `false` \[NI]     
-set `show-all-if-unmodified` `false` \[NI]     
-set `show-mode-in-prompt` `true`     
-set `skip-completed-text` `true`     
-set `usage-hint-always` `true` \[S]     
+set `mark-directories` `on` \[NI]     
+set `mark-modified-lines` `off` \[NI]     
+set `mark-symlinked-directories` `on` \[NI]     
+set `match-hidden-files` `on` \[NI]     
+set `menu-complete-display-prefix` `off`     
+set `meta-flag` `off`     
+set `output-meta` `on`     
+set `page-completions` `on` \[NI]     
+set `prefer-visible-bell` `on` \[NI]     
+set `print-completions-horizontally` `off`     
+set `prompt-transient` `off` \[S]     
+set `revert-all-at-newline` `off`     
+set `show-all-if-ambiguous` `off` \[NI]     
+set `show-all-if-unmodified` `off` \[NI]     
+set `show-mode-in-prompt` `off`     
+set `skip-completed-text` `off`     
+set `usage-hint-always` `off` \[S]     
 set `vi-cmd-mode-string` `"[N]"`     
 set `vi-ins-mode-string` `"[I]"`     
-set `visible-stats` `false` \[NI]     
+set `visible-stats` `off` \[NI]     
      
 
 ## Emacs keymaps
@@ -287,7 +289,7 @@ new keymaps (Operator pending), or better in-code functionality.
 "W"  vi-forward-bigword    
 "X"  vi-backward-delete-char    
 "Y"  vi-yank-to    
-"\"  vi-complete    
+"\\"  vi-complete    
 "^"  vi-first-print    
 """  vi-set-buffer    
 "_"  vi-yank-arg    
@@ -358,7 +360,7 @@ This keymap is a local keymap: all movement commands from the
 The `operator-pending` is the lesser known Vim keymap. It is used
 for more complex actions often starting with yank/delete/change
 operations, and involving a text object. A few examples are:
-- `diW` to delete the bigword under cursor.
+- `diW` to delete the bigword under (inside) cursor.
 - `ya"` to yank everything around two surrounding double quotes.
 - `cs"'` to change surrounding double quotes into single ones.
  
@@ -379,7 +381,7 @@ This keymap is also a local keymap: all movement commands from the
 "k"   up-line    
 
 
-## Completion & Incremental-search keymaps
+## Completion & Isearch keymaps
 
 ### Menu-Select
 
@@ -400,9 +402,58 @@ keys for directional cycling,
 "\e[1;5A" menu-complete-prev-tag    
 "\e[1;5B" menu-complete-next-tag    
 
-### Incremental & Non-incremental Search
+### Incremental Search
 
 The `isearch` keymap is a special, empty keymap: when incrementally-searching
 in the history lines or available completions, only a subset of the `emacs`/`vi-insert`
 commands are available, and will directly be looked into their corresponding keymap.
 Any other command will exit the incremental search.
+
+Available commands in the `isearch` mode are:
+**Edition**
+`abort`    
+`backward-delete-char`    
+`backward-kill-word`    
+`backward-kill-line`    
+`unix-line-discard`    
+`unix-word-rubout`    
+`vi-unix-word-rubout`    
+`clear-screen`    
+`clear-display`    
+`magic-space`    
+`vi-movement-mode`    
+`yank`    
+`self-insert`    
+**History**
+`accept-and-infer-next-history`    
+`accept-line`    
+`accept-and-hold`    
+`operate-and-get-next`    
+`history-incremental-search-forward`    
+`history-incremental-search-backward`    
+`forward-search-history`    
+`reverse-search-history`    
+`history-search-forward`    
+`history-search-backward`    
+`history-substring-search-forward`
+`history-substring-search-backward`    
+`incremental-forward-search-history`    
+`incremental-reverse-search-history`    
+
+### Non-incremental Search
+
+Some history search commands are non-incremental: they do not refresh completions
+or the input line buffer (with a match) on each new character typed in the minibuffer.
+They instead wait for the Enter key to be pressed to operate the search and insert.
+Non-incremental search is not in itself a keymap, but works on the same principle as `isearch`. 
+
+The subset of allowed commands is even smaller:
+`abort`    
+`accept-line`    
+`backward-delete-char`    
+`backward-kill-word`    
+`backward-kill-line`    
+`unix-line-discard`    
+`unix-word-rubout`    
+`vi-unix-word-rubout`    
+`self-insert`

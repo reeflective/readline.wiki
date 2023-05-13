@@ -1,3 +1,17 @@
+# Table of Contents
+
+<details>
+<summary>Click to expand Table of Contents</summary>
+<ul>
+        <li><a href="#table-of-contents">Table of Contents</a></li>
+        <li><a href="#current-shell-libraries">Current shell libraries</a></li>
+        <li><a href="#original-readline-compatiblity">Original readline compatiblity</a></li>
+        <li><a href="#aims-and-choices-of-this-package">Aims and choices of this package</a><ul>
+            <li><a href="#architecture--inspirations">Architecture & inspirations</a></li>
+            <li><a href="#simpler-apis-same-user-experience">Simpler APIs, same user experience</a></li>
+        </ul></li></ul></li>
+</ul>
+</details>
 
 ## Current shell libraries
 

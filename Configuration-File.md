@@ -1,3 +1,15 @@
+# Table of Contents
+
+<details>
+<summary>Click to expand Table of Contents</summary>
+<ul>
+        <li><a href="#table-of-contents">Table of Contents</a></li>
+        <li><a href="#loading-configurations">Loading configurations</a><ul>
+            <li><a href="#global-options">Global options</a></li>
+            <li><a href="#key-bindings">Key bindings</a></li>
+        </ul></li></ul></li>
+</ul>
+</details>
 
 The `.inputrc` file is well established and known from bash users. For those unfamiliar,
 the inputrc is a user-wide configuration for specifying input keys behavior for legacy
@@ -71,20 +83,21 @@ As well, it's possible to add, delete or overwrite all or some keybindings, per 
 To access each keymap and its binds:
 ```go
 // Get all keymaps and their binds
-allBinds := config.Binds
+binds := config.Binds
 
 // Emacs
-emacs := allBinds["emacs"]              // Access all binds for the Emacs keymap
-emacsCtrlX := allBinds["emacs-ctrlx"]   // All binds of the Emacs Ctrl-X (subset of emacs)
-emacsMeta := allBinds["emacs-meta"]     // All binds of the Emacs Ctrl-X (subset of emacs)
+emacs := binds["emacs"]              // Access all binds for the Emacs keymap
+emacsCtrlX := binds["emacs-ctrlx"]   // All binds of the Emacs Ctrl-X (subset of emacs)
+emacsMeta := binds["emacs-meta"]     // All binds of the Emacs Ctrl-Meta (subset of emacs)
 
 // Vim
-viCommand := allBinds["vi"]             // You can query vi/vi-move/vi-cmd for this keymap
-viInsert := allBinds["vi-insert"]       // You can query vi/vi-move/vi-cmd for this keymap
-viOpp := allBinds["vi-opp"]             // The vi-operator pending keymap is a special one.
+viCommand := binds["vi"]             // You can also query vi/vi-move/vi-cmd for this keymap
+viInsert := binds["vi-insert"]       // Insertion keymap
+viOpp := binds["vi-opp"]             // The vi-operator pending keymap is a special one.
 
-// Completion
-menuSelect := allBinds["menu-select"] // The keymap used when selecting completions.
+// Completion & incremental search
+menuSelect := binds["menu-select"]  // The keymap used when selecting completions.
+isearch := binds["isearch"]         // Incremental-search (empty by default, see doc for why)
 ```
 
 To override, add or delete binds in a given keymap, you can proceed in several ways:
