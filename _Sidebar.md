@@ -1,46 +1,33 @@
 * [Home](https://github.com/maxlandon/readline/wiki)
 ----
 
-#### Users
-<details>
-<summary>Introduction</summary>
-<ul>
-        <li><a href="#current-shell-libraries">Current shell libraries</a></li>
-        <li><a href="#original-readline-compatiblity">Original readline compatiblity</a></li>
-        <li><a href="#aims-and-choices-of-this-package">Aims and choices of this package</a><ul>
-            <li><a href="#architecture--inspirations">Architecture & inspirations</a></li>
-            <li><a href="#simpler-apis-same-user-experience">Simpler APIs, same user experience</a></li>
-        </ul></li></ul></li>
-</ul>
-</details>
+### Users
 
 <details>
 <summary>Configuration File</summary>
 <ul>
-        <li><a href="#loading-configurations">Loading configurations</a><ul>
-            <li><a href="#global-options">Global options</a></li>
-            <li><a href="#key-bindings">Key bindings</a></li>
+        <li><a href="./Configuration-File#loading-configurations">Loading configurations</a><ul>
+            <li><a href="./Configuration-File#global-options">Global options</a></li>
+            <li><a href="./Configuration-File#key-bindings">Key bindings</a></li>
         </ul></li></ul></li>
 </ul>
 </details>
 
 <details>
 <summary>Keymaps & Commands</summary>
-<ul>
-    <li><a href="#keymaps">Keymaps</a><ul>
-        <li><a href="#how-keymaps-work">How keymaps work</a><ul>
-            <li><a href="#available-keymaps">Available keymaps</a></li>
-            <li><a href="#key-dispatch--matching">Key dispatch & matching</a></li>
-            <li><a href="#example">Example</a></li>
-    </ul></li></ul></li>
-    <li><a href="#commands">Commands</a><ul>
-        <li><a href="#movement">Movement</a></li>
-        <li><a href="#history-control">History Control</a></li>
-        <li><a href="#modifying-text">Modifying Text</a></li>
-        <li><a href="#arguments">Arguments</a></li>
-        <li><a href="#completion">Completion</a></li>
-        <li><a href="#miscellaneous">Miscellaneous</a></li>
-        <li><a href="#text-objects">Text Objects</a></li>
+    <li><a href="./Keymaps-&-Commands#keymaps">Keymaps</a><ul>
+        <li><a href="./Keymaps-&-Commands#available-keymaps">Available keymaps</a></li>
+        <li><a href="./Keymaps-&-Commands#key-dispatch--matching">Key dispatch & matching</a></li>
+        <li><a href="./Keymaps-&-Commands#example">Example</a></li>
+    </ul></li>
+    <li><a href="./Keymaps-&-Commands#commands">Commands</a><ul>
+        <li><a href="./Keymaps-&-Commands#movement">Movement</a></li>
+        <li><a href="./Keymaps-&-Commands#history-control">History Control</a></li>
+        <li><a href="./Keymaps-&-Commands#modifying-text">Modifying Text</a></li>
+        <li><a href="./Keymaps-&-Commands#arguments">Arguments</a></li>
+        <li><a href="./Keymaps-&-Commands#completion">Completion</a></li>
+        <li><a href="./Keymaps-&-Commands#miscellaneous">Miscellaneous</a></li>
+        <li><a href="./Keymaps-&-Commands#text-objects">Text Objects</a></li>
     </ul></li>
 </ul>
 </details>
@@ -71,7 +58,20 @@
 * [Vim mode](./Vim-Mode)
 
 
-#### Developers 
+### Developers 
+
+<details>
+<summary>Introduction</summary>
+<ul>
+        <li><a href="#current-shell-libraries">Current shell libraries</a></li>
+        <li><a href="#original-readline-compatiblity">Original readline compatiblity</a></li>
+        <li><a href="#aims-and-choices-of-this-package">Aims and choices of this package</a><ul>
+            <li><a href="#architecture--inspirations">Architecture & inspirations</a></li>
+            <li><a href="#simpler-apis-same-user-experience">Simpler APIs, same user experience</a></li>
+        </ul></li></ul></li>
+</ul>
+</details>
+
 
 <details>
 <summary>History Sources</summary>

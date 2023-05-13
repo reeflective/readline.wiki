@@ -10,11 +10,10 @@ This page lists the various commands for the readline library, and gives explana
 <ul>
     <li><a href="#table-of-contents">Table of Contents</a></li>
     <li><a href="#keymaps">Keymaps</a><ul>
-        <li><a href="#how-keymaps-work">How keymaps work</a><ul>
-            <li><a href="#available-keymaps">Available keymaps</a></li>
-            <li><a href="#key-dispatch--matching">Key dispatch & matching</a></li>
-            <li><a href="#example">Example</a></li>
-    </ul></li></ul></li>
+        <li><a href="#available-keymaps">Available keymaps</a></li>
+        <li><a href="#key-dispatch--matching">Key dispatch & matching</a></li>
+        <li><a href="#example">Example</a></li>
+    </ul></li>
     <li><a href="#commands">Commands</a><ul>
         <li><a href="#movement">Movement</a></li>
         <li><a href="#history-control">History Control</a></li>
@@ -37,13 +36,11 @@ This model is quite powerful and efficient, as it allows for combinatory use of 
 with a pretty reliable fallback behavior, as well as a strong integration and support of completion actions, 
 incremental search, history control, etc.
 
-## How keymaps work
-
 The shell has a `local` keymap (empty by default) and a `main` keymap (never empty):
 - `local`: can be `vi-opp`, `vi-visual`, `isearch` or `menu-select`.
 - `main`: can be `emacs-*`, `vi-insert` or `vi-command`.
 
-### Available keymaps 
+## Available keymaps 
 Initially, there are 8 **editing** keymaps:
 * `emacs` - EMACS emulation 
 * `emacs-standard` - Alias for `emacs` 
@@ -58,7 +55,7 @@ Additionally, two other keymaps:
 * `isearch` - Incremental search mode, used either for history or tab completion results incremental search (eg. fuzzy search).
 * `menu-select` - Completion keymap, active when the user asks for completions.
 
-### Key dispatch & matching
+## Key dispatch & matching
 When a user enters a key, it is first tested against the local keymap. If the key matches one of the binds, and that no
 other commands in the local keymap match this key by prefix, the widget is executed, and the shell goes back to read another key.
 
@@ -71,7 +68,7 @@ stored, and the shell reads another key. If the aggregate keys match a widget, i
 saved previously is dropped. Otherwise, if the keys don't match anything, the saved widget is executed with the
 second key passed as argument to it.
 
-### Example
+## Example
 An example is the `vaW` combination in Vim mode. Here is the process explained step by step:
 - User enters `v`: the shell enters Visual mode.
 - User enters `a`: the `vi-select-surround` widget matches exactly, but `select-a-word`, `select-in-word`, etc. 

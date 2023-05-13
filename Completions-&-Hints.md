@@ -14,11 +14,17 @@ Related documentation resources:
 
 # Table of Contents
 
-- [Table of Contents](#table-of-contents)
-    - [The `Completions` container](#the-completions-container)
-    - [Completion Candidates](#completion-candidates)
-    - [Autosuffix removal](#autosuffix-removal)
-    - [Hints and usage strings](#hints-and-usage-strings)
+<details>
+<summary>Click to expand Table of Contents</summary>
+<ul>
+        <li><a href="#table-of-contents">Table of Contents</a></li>
+        <li><a href="#the-completions-container">The <code>Completions</code> container</a></li>
+        <li><a href="#completion-candidates">Completion Candidates</a></li>
+        <li><a href="#autosuffix-removal">Autosuffix removal</a></li>
+        <li><a href="#hints-and-usage-strings">Hints and usage strings</a></li>
+    </ul></li>
+</ul>
+</details>
 
 ## The `Completions` container
 The readline shell uses the following signature as a valid completer function
