@@ -27,6 +27,7 @@ This page lists the various commands for the readline library, and gives explana
 </ul>
 </details>
 
+----
 # Keymaps 
 
 As explained in the `README`, the readline library model is strongly influenced by the Z-Shell architecture,

@@ -1,15 +1,3 @@
-# Table of Contents
-
-<details>
-<summary>Click to expand Table of Contents</summary>
-<ul>
-        <li><a href="#table-of-contents">Table of Contents</a></li>
-        <li><a href="#loading-configurations">Loading configurations</a><ul>
-            <li><a href="#global-options">Global options</a></li>
-            <li><a href="#key-bindings">Key bindings</a></li>
-        </ul></li></ul></li>
-</ul>
-</details>
 
 The `.inputrc` file is well established and known from bash users. For those unfamiliar,
 the inputrc is a user-wide configuration for specifying input keys behavior for legacy
