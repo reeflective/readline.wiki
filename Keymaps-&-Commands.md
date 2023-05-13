@@ -424,21 +424,21 @@ The notation is as follows :
 - `keyword-increase`   
       Increments the current word under the cursor.
       The command supports digits arguments (vi iterations in Vim mode), and will perform the increment n-arg times (can be negative).
-      The following word types can be incremented/decremented:
-        - Booleans: `true`|`false`, `t`|`f`, `on`|`off`, `yes`|`no`, `y`|`n`.
-        - Operators: `&&`|`||`, `++`|`--`, `==`|`!=`, `===`| `!==`, `+`| `-`, `-`| `*`, `*`| `/`, `/`| `+`, `and`| `or`.
-        - Hex digits `0xDe` => `0xdf`, `0xdE` => `0xDF`, `0xde0` => `0xddf`, `0xffffffffffffffff` => `0x0000000000000000`.
-        - Binary digits: `0b1` => `0b10`, `0B0` => `0B1`, etc.
+      The following word types can be incremented/decremented:  
+        - Booleans: `true`|`false`, `t`|`f`, `on`|`off`, `yes`|`no`, `y`|`n`.  
+        - Operators: `&&`|`||`, `++`|`--`, `==`|`!=`, `===`| `!==`, `+`| `-`, `-`| `*`, `*`| `/`, `/`| `+`, `and`| `or`.  
+        - Hex digits `0xDe` => `0xdf`, `0xdE` => `0xDF`, `0xde0` => `0xddf`, `0xffffffffffffffff` => `0x0000000000000000`.  
+        - Binary digits: `0b1` => `0b10`, `0B0` => `0B1`, etc.  
         - Integers. 
 
 - `keyword-decrease`  
       Decrements the current word under the cursor.
       The command supports digits arguments (vi iterations in Vim mode), and will perform the increment n-arg times (can be negative).
-      The following word types can be incremented/decremented:
-        - Booleans: `true`|`false`, `t`|`f`, `on`|`off`, `yes`|`no`, `y`|`n`.
-        - Operators: `&&`|`||`, `++`|`--`, `==`|`!=`, `===`| `!==`, `+`| `-`, `-`| `*`, `*`| `/`, `/`| `+`, `and`| `or`.
-        - Hex digits `0xDe` => `0xdf`, `0xdE` => `0xDF`, `0xde0` => `0xddf`, `0xffffffffffffffff` => `0x0000000000000000`.
-        - Binary digits: `0b1` => `0b10`, `0B0` => `0B1`, etc.
+      The following word types can be incremented/decremented:   
+        - Booleans: `true`|`false`, `t`|`f`, `on`|`off`, `yes`|`no`, `y`|`n`.  
+        - Operators: `&&`|`||`, `++`|`--`, `==`|`!=`, `===`| `!==`, `+`| `-`, `-`| `*`, `*`| `/`, `/`| `+`, `and`| `or`.  
+        - Hex digits `0xDe` => `0xdf`, `0xdE` => `0xDF`, `0xde0` => `0xddf`, `0xffffffffffffffff` => `0x0000000000000000`.  
+        - Binary digits: `0b1` => `0b10`, `0B0` => `0B1`, etc.  
         - Integers. 
 
 ----
