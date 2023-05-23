@@ -1,5 +1,5 @@
 
-### Users
+## Users
 
 <details>
 <summary>Options</summary>
@@ -74,7 +74,8 @@
 </details>
 
 
-### Developers 
+------
+## Developers 
 
 <details>
 <summary>Introduction</summary>

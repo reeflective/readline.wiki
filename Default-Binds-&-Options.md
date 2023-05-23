@@ -9,7 +9,7 @@ of the legacy readline library, as functionality has been enhanced.
 
 ## Options
 
-Some global options have not been implemented: so because they were not useful anymore (some completion ones),
+Some global options have not been implemented: some because they were not useful anymore (some completion ones),
 out of the library scope (other completion ones), or not yet faced by the library author. 
 Some of those might be implemented in the future if the need arises.
 
@@ -221,7 +221,7 @@ new keymaps (Operator pending), or better in-code functionality.
     
 ### Command    
     
-"C-A"  keyword-increase
+"C-A"  keyword-increase    
 "C-D"  vi-eof-maybe    
 "C-E"  emacs-editing-mode    
 "C-G"  abort    
@@ -239,7 +239,7 @@ new keymaps (Operator pending), or better in-code functionality.
 "C-U"  unix-line-discard    
 "C-V"  quoted-insert    
 "C-W"  unix-word-rubout    
-"C-X"  keyword-decrease
+"C-X"  keyword-decrease    
 "C-Y"  yank    
 "C-\_"  vi-undo    
 "M-<"  beginning-of-buffer-or-history    
@@ -412,8 +412,9 @@ in the history lines or available completions, only a subset of the `emacs`/`vi-
 commands are available, and will directly be looked into their corresponding keymap.
 Any other command will exit the incremental search.
 
-Available commands in the `isearch` mode are:
-**Edition**
+Available commands in the `isearch` mode are:    
+
+**Edition**    
 `abort`    
 `backward-delete-char`    
 `backward-kill-word`    
@@ -427,7 +428,8 @@ Available commands in the `isearch` mode are:
 `vi-movement-mode`    
 `yank`    
 `self-insert`    
-**History**
+
+**History**   
 `accept-and-infer-next-history`    
 `accept-line`    
 `accept-and-hold`    
@@ -438,7 +440,7 @@ Available commands in the `isearch` mode are:
 `reverse-search-history`    
 `history-search-forward`    
 `history-search-backward`    
-`history-substring-search-forward`
+`history-substring-search-forward`    
 `history-substring-search-backward`    
 `incremental-forward-search-history`    
 `incremental-reverse-search-history`    
@@ -450,7 +452,7 @@ or the input line buffer (with a match) on each new character typed in the minib
 They instead wait for the Enter key to be pressed to operate the search and insert.
 Non-incremental search is not in itself a keymap, but works on the same principle as `isearch`. 
 
-The subset of allowed commands is even smaller:
+The subset of allowed commands is even smaller:     
 `abort`    
 `accept-line`    
 `backward-delete-char`    
@@ -459,4 +461,4 @@ The subset of allowed commands is even smaller:
 `unix-line-discard`    
 `unix-word-rubout`    
 `vi-unix-word-rubout`    
-`self-insert`
+`self-insert`    

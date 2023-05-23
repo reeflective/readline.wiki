@@ -36,7 +36,7 @@ func (p *prompt) Tooltip(prompt func(tip string) string)
 
 An extract of the [console library](https://github.com/reeflective/console) previously mentioned above uses them like this:
 ```go
-func (prompt *Prompt) bind(shell *readline.Instance) {
+func (prompt *Prompt) bind(shell *readline.Shell) {
     
     // The oh-my-posh prompt engine, with a loaded configuration. 
     p := prompt.Engine
@@ -70,7 +70,7 @@ the current prompt/line/helpers are cleared, the log output is printed, and the 
 is redisplayed below it.
 
 ```go
-func (rl *Instance) LogTransient(msg string, args ...interface{})
+func (rl *Shell) TransientPrintf(msg string, args ...any)
 ```
 
 ### Classic prompt log
@@ -79,7 +79,7 @@ There may be some cases, though, where you want the current prompt to be left as
 your log event to be printed below it, and a new prompt/input line to be displayed below.
 For this, the following method is given:
 ```go
-func (rl *Instance) Log(msg string, args ...interface{})
+func (rl *Shell) Printf(msg string, args ...any)
 ```
 
 ### Demo
