@@ -14,12 +14,12 @@
 <summary>Keymaps & Commands</summary>
 <ul>
     <li><a href="#table-of-contents">Table of Contents</a></li>
-    <li><a href="#keymaps">Keymaps</a><ul>
+    <li><a href="#./Keymaps-&-Commands#keymaps">Keymaps</a><ul>
         <li><a href="./Keymaps-&-Commands#available-keymaps">Available keymaps</a></li>
         <li><a href="./Keymaps-&-Commands#key-dispatch--matching">Key dispatch & matching</a></li>
         <li><a href="./Keymaps-&-Commands#example">Example</a></li>
     </ul></li>
-    <li><a href="#commands">Commands</a><ul>
+    <li><a href="./Keymaps-&-Commands#commands">Commands</a><ul>
         <li><a href="./Keymaps-&-Commands#movement">Movement</a></li>
         <li><a href="./Keymaps-&-Commands#modifying-text">Modifying Text</a></li>
         <li><a href="./Keymaps-&-Commands#arguments">Arguments</a></li>
