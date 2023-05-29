@@ -7,6 +7,7 @@
 <summary>Options</summary>
 <ul>
         <li><a href="./Options#introduction">Introduction</a></li>
+        <li><a href="./Options#setting-options-in-the-inputrc-file">Setting options in the <code>.inputrc</code> file</a></li>
         <li><a href="./Options#options">Options</a></li>
     </ul></li>
 </ul>
@@ -124,11 +125,14 @@
 </details>
 
 <details>
-<summary>Programmable Commands</summary>
+<summary>Programable Commands</summary>
 <ul>
+        <li><a href="./Programmable-Commands#table-of-contents">Table of Contents</a></li>
         <li><a href="./Programmable-Commands#introduction">Introduction</a></li>
         <li><a href="./Programmable-Commands#accessing-readline-components">Accessing readline components</a></li>
-        <li><a href="./Programmable-Commands#example">Example</a></li>
+        <li><a href="./Programmable-Commands#the-keymap-engine">The keymap engine</a></li>
+        <li><a href="./Programmable-Commands#example-1-adding-a-url-selection-command">Example 1: Adding a URL-selection command</a></li>
+        <li><a href="./Programmable-Commands#example-2-adding-a-surround-change-command">Example 2: Adding a surround-change command</a></li>
     </ul></li>
 </ul>
 </details>

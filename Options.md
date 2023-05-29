@@ -13,6 +13,83 @@ For a tour of the original readline/inputrc documentation, see [here](https://ma
 This page will help users not yet acquainted with `.inputrc` to setup their own and declare
 custom binds, macros and options.
 
+## Setting options in the `.inputrc` file
+
+Below are a few examples of options being set in the init file.
+
+We start with some global settings, applying to all applications 
+using readline, regardless of the language it's programmed in:
+```bash
+# Line & commands
+set editing-mode emacs
+
+# Input/Output
+set keyseq-timeout 50
+set meta-flag on
+set input-meta on 
+set convert-meta on
+set enable-meta-key on
+set output-meta on
+```
+
+Since this library offers options that are not found in the legacy GNU readline,
+those specific options can be set using a `$if` directive, which will apply to
+all applications using this Go `readline` library:
+```bash
+# github.com/reeflective/readline Go readline library
+$if Go
+    set autocomplete off
+    set usage-hint-always on
+    set history-autosuggest off
+    set autopairs on
+    set prompt-transient off
+$endif
+```
+
+As well and conformingly to the traditional `inputrc` model, each application can
+make use of specific options and bindings:
+```bash
+# The binds/options below only apply when readline is
+# used by the MyApplication (case insentive) program.
+$if MyApplication
+
+    # Shell options
+    set autocomplete on
+    set usage-hint-always on
+    set autopairs off
+
+    # Keybindings (Emacs)
+    set keymap emacs
+
+    "\ez": vi-editing-mode
+    "\e[D": backward-char
+    "\e[C": forward-char 
+    "\M-\C-F": shell-forward-word
+    "\M-\C-B": shell-backward-word
+    "\M-%": vi-match
+    "\M-\C-W": shell-backward-kill-word
+    TAB : menu-complete
+    "\e[Z": menu-complete-backward
+
+    # Keybindings (Vim command mode)
+    set keymap vi-command
+
+    # Changing text
+    "\C-t": transpose-chars
+    "\M-t": transpose-words
+    "\e\C-T": shell-transpose-words
+    "\M-s": select-keyword-next
+    "\e\C-s": select-keyword-prev
+
+    # Keybindings (Vim insert mode)
+    set keymap vi-insert
+
+    TAB: menu-complete 
+    "\e[Z": menu-complete-backward
+    "\M-'": vi-registers-complete
+$endif
+```
+
 
 ## Options
 

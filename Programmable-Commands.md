@@ -164,7 +164,7 @@ This is done with the `inputrc` configuration object. See [configuration file](.
 details on this.
 
 
-## Example 1: adding a URL-selection command
+## Example 1: Adding a URL-selection command
 
 We finally go through an example demonstrating a custom command registered with the shell.
 This command's role is to select some region of text under/around the cursor, and to find
@@ -180,22 +180,22 @@ Here is the code:
 ```go
 func (rl *Shell) selectKeywordNext() {
     // Don't add a new state to the line changes history.
-	rl.History.SkipSave()
+    rl.History.SkipSave()
 
     // Get the start and end positions of the blank word under cursor.
-	bpos, epos := rl.line.SelectBlankWord(rl.cursor.Pos())
+    bpos, epos := rl.line.SelectBlankWord(rl.cursor.Pos())
 
     // Use an internal (quite long/complex) function to narrow 
     // down the selection to some URL regexp group/subgroup.
-	_, epos, match := rl.selection.SelectKeyword(bpos, epos, true)
-	if !match {
-		return
-	}
+    _, epos, match := rl.selection.SelectKeyword(bpos, epos, true)
+    if !match {
+        return
+    }
 
-	// The matchers succeeded, we now have a selection active,
-	// but the cursor should be moved to the end of it.
-	rl.cursor.Set(epos)
-	rl.selection.Visual(false)
+    // The matchers succeeded, we now have a selection active,
+    // but the cursor should be moved to the end of it.
+    rl.cursor.Set(epos)
+    rl.selection.Visual(false)
 }
 ```
 
