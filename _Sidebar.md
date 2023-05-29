@@ -127,7 +127,6 @@
 <details>
 <summary>Programable Commands</summary>
 <ul>
-        <li><a href="./Programmable-Commands#table-of-contents">Table of Contents</a></li>
         <li><a href="./Programmable-Commands#introduction">Introduction</a></li>
         <li><a href="./Programmable-Commands#accessing-readline-components">Accessing readline components</a></li>
         <li><a href="./Programmable-Commands#the-keymap-engine">The keymap engine</a></li>

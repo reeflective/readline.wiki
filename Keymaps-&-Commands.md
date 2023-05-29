@@ -609,6 +609,9 @@ The notation is as follows :
     If more than one source of command history is bound to the shell, cycle to the previous one and use it 
     for all history search operations, movements across lines, their respective undo histories, etc.
 
+- `save-line`    
+    Write the current line to the history if it is not empty (without executing it), and clear the line buffer.
+
 
 ----
 ## Completion
