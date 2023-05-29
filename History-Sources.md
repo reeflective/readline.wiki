@@ -1,43 +1,43 @@
 
-Each newly created readline instance will use a `MemoryHistory` history source, which
-does not save accepted lines on the filesystem, and wiped when the application exits.
+Each newly created readline instance will use an in-memory  history source, which
+does not save accepted lines on the filesystem, and is wiped when the application exits.
 
 Additionally, the instance supports an arbitrary number of different history sources
 to be bound and used: see below for the list of widgets available for this.
 
 A list of history-related widgets and their descriptions is also available [here](./Keymaps-&-Widgets#History-Control).
 
+
 ## File-based command history
 
-The readline library offers a method to create a history source from a file, shown below.
-We use this created history just after.
+The readline library offers 2 ways to create a history source from a file, shown below.
+Each of those calls will replace the default in-memory history source.
+The name of the history is used in the completions and incremental search hints.
 ```go
+// Either create the history separately from the shell...
 history, err := readline.NewHistoryFromFile("/path/to/.app_history")
+
+// ... and bind it in another call. 
+shell.History.Add("history name", history)
+
+// Or create and bind it in one call.
+shell.History.AddFromFile("history name", "/path/to/.app_history")
 ```
+
 
 ## Adding and removing histories
 
-We can altogether replace the current in-memory history by simply calling this.
-The name of the history is used in the completions and incremental search hints.
+You can remove one or more history sources with the following calls:
 ```go
-shell.AddHistorySource("app history", history)
+shell.History.Delete()                                     // Delete all sources
+shell.History.Delete("local history", "another history")   // Or some of them
 ```
-
-You can also one or more sources by name. If the call is made without names,
-all history sources are removed.
-```go
-shell.DeleteHistorySource()                                     // Delete all sources
-shell.DeleteHistorySource("local history", "another history")   // Or some of them
-```
-
-(By default, readline allows you to cycle through history sources when completing/searching
-with `CtrlR` (backward) / `CtrlX` (forward) in Emacs mode, or `CtrlR` (backward) in Vim mode.)
+The shell offers commands to cycle through history sources if more than one is available.
 
 
-## Custom history sources
+## Implementing history sources
 
-You can also write a custom history and bind it if it satisfies this interface:
-
+You can also implement the `History` interface:
 ```go
 type History interface {
 	// Append takes the line and returns an updated number of lines or an error
