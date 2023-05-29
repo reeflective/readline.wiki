@@ -138,6 +138,7 @@ keymap.Pending() // If called from within a command function, this command will 
 ```
 
 You might however need to add some commands.
+
 Adding command functions to the shell can be done with the following code:
 ```go
 // Commands is map of "command-name":func(), storing all commands.
@@ -158,8 +159,167 @@ keymap.Register(map[string]func(){
 ```
 
 Your commands might also need to register new bind mappings (or new keymaps altogether).
+
 This is done with the `inputrc` configuration object. See [configuration file](./Configuration-File) page for more
 details on this.
 
 
-## Example: adding a keyword-selection command
+## Example 1: adding a URL-selection command
+
+We finally go through an example demonstrating a custom command registered with the shell.
+This command's role is to select some region of text under/around the cursor, and to find
+some pattern within this region and, if any match is found, to narrow the selection to this.
+
+This is essentially what the builtin `select-keyword-next`/`select-keyword-prev` commands do: 
+it selects the blank word under the cursor, and uses regular expressions to find common patterns
+within this word: URLs, and subsequently each component of it: domain, path and parameters. 
+
+Users can then cycle through these various groups/subgroups by repetitively calling this command.
+
+Here is the code:
+```go
+func (rl *Shell) selectKeywordNext() {
+    // Don't add a new state to the line changes history.
+	rl.History.SkipSave()
+
+    // Get the start and end positions of the blank word under cursor.
+	bpos, epos := rl.line.SelectBlankWord(rl.cursor.Pos())
+
+    // Use an internal (quite long/complex) function to narrow 
+    // down the selection to some URL regexp group/subgroup.
+	_, epos, match := rl.selection.SelectKeyword(bpos, epos, true)
+	if !match {
+		return
+	}
+
+	// The matchers succeeded, we now have a selection active,
+	// but the cursor should be moved to the end of it.
+	rl.cursor.Set(epos)
+	rl.selection.Visual(false)
+}
+```
+
+We could then register this command to the shell, and users could either add a bind for it 
+in their inputrc file, or you could add a bind to the in-memory inputrc configuration for it.
+```go
+// Or adding sets of commands at once.
+shell.Keymap.Register(map[string]func(){
+    "url-select":   rl.selectKeywordNext,
+})
+
+// Add a bind in the Vim command keymap
+shell.Config.Bind("vi", `\C-X\C-u`, "url-select", false)
+```
+
+## Example 2: Adding a surround-change command
+
+This other example is also taken from the readline code.
+The following command is `vi-select-surround`: it reads a key from the keyboard, and attempts
+to find a pair of such character surrounding the current cursor position. 
+
+An example use in Vim command mode is `cs"'`:
+- `c` triggers the `vi-change-to` command, which marks itself as waiting for a pending/argument command to run first.
+- `s` triggers the `vi-select-surround` command.
+- The latter reads a key from the keyboard, here `"`, and attempts to select the closest surrounding double quotes.
+- The command exits, and control is returned to `vi-change-to`, which detects the surround selection.
+- `vi-change-to` reads a last key, here `'`, and replaces the double quotes by single ones.
+
+For the sake of precision, and because the two commands `vi-change-to` and `vi-select-surround` illustrate
+yet more of the shell potential, both commands' code is reproduced below.
+
+Starting with `vi-change-to`:
+```go
+func (rl *Shell) viChangeTo() {
+	switch {
+	case rl.Keymap.IsPending():
+		// In vi operator pending mode, it's that we've been called
+		// twice in a row (eg. `cc`), so copy the entire current line.
+		rl.Keymap.CancelPending()
+		rl.History.Save()
+
+		rl.selection.Mark(rl.cursor.Pos())
+		rl.selection.Visual(true)
+		rl.selection.Cut()
+		rl.viInsertMode()
+
+	case len(rl.selection.Surrounds()) == 2:
+		// In surround selection mode, change the surrounding chars.
+		rl.Display.Refresh()
+		defer rl.selection.Reset()
+
+		// Now read another key
+		done := rl.Keymap.PendingCursor()
+		defer done()
+
+		rchar, isAbort := rl.Keys.ReadKey()
+		if isAbort {
+			return
+		}
+
+		rl.History.Save()
+
+		// There might be a matching equivalent.
+		bchar, echar := strutil.MatchSurround(rchar)
+
+		surrounds := rl.selection.Surrounds()
+
+		bpos, _ := surrounds[0].Pos()
+		epos, _ := surrounds[1].Pos()
+
+		(*rl.line)[bpos] = bchar
+		(*rl.line)[epos] = echar
+
+	case rl.selection.Active():
+		// In visual mode, we have just have a selection to delete.
+		rl.History.Save()
+
+		rl.adjustSelectionPending()
+		cpos := rl.selection.Cursor()
+		cut := rl.selection.Cut()
+		rl.Buffers.Write([]rune(cut)...)
+		rl.cursor.Set(cpos)
+
+		rl.viInsertMode()
+
+	default:
+		// Since we must emulate the default readline behavior,
+		// we vary our behavior depending on the caller key.
+		keys := rl.Keys.Caller()
+
+		switch keys[0] {
+		case 'c':
+			rl.Keymap.Pending()
+			rl.selection.Mark(rl.cursor.Pos())
+		case 'C':
+			rl.viChangeEol()
+		}
+	}
+}
+```
+
+Following, the `vi-select-surround` code:
+```go
+func (rl *Shell) viSelectSurround() {
+	rl.History.SkipSave()
+
+	// Read a key as a rune to search for
+	done := rl.Keymap.PendingCursor()
+	defer done()
+
+	char, isAbort := rl.Keys.ReadKey()
+	if isAbort { // If escape has been pressed
+		return
+	}
+
+	// Find the corresponding enclosing chars
+	bpos, epos, _, _ := rl.line.FindSurround(char, rl.cursor.Pos())
+	if bpos == -1 || epos == -1 {
+		return
+	}
+
+	// Add those two positions to highlighting and give back
+    // control to whatever command is waiting for us to return,
+    // or simply go back to normal execution workflow.
+	rl.selection.MarkSurround(bpos, epos)
+}
+```
