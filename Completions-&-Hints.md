@@ -51,6 +51,12 @@ type Completions struct {
     // from the beginning of the word up to the position of the cursor;
     // it may be altered to give a common prefix for all matches.
     PREFIX string
+
+	// Initially this will be set to the part of the current word,
+	// starting from the cursor position up to the end of the word.
+	// It may be altered so that inserted completions don't overwrite
+	// entirely any suffix when completing in the middle of a word.
+	SUFFIX string
 }
 ```
 
@@ -73,6 +79,10 @@ Notes additional to code comments:
   Readline takes care of it. See the next section for details.
 - `Display`: When the display is empty, readline automatically uses the `Value` for it.
 - `Style`: Be sure to pass style strings in [ANSI-compliant](https://en.wikipedia.org/wiki/ANSI_escape_code) notation **without escape sequences**.
+  Additionally, note that there is full support for colors in display and description strings.
+  The readline shell will automatically handle the correct size/display computations and related
+  problems, even for strings with arbitrary use of escaped color sequences.
+  Thus, the `Style` field is simply a way to more formally/simply specify styling for a given candidate.
 - `Tag`: Other than grouping results together under a heading, the tag can also be used for
   specific listing/sorting behaviors, as seen in the previous section.
 

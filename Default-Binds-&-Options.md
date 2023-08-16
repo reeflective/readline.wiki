@@ -25,12 +25,16 @@ set `byte-oriented` `off`
 set `colored-completion-prefix` `off`     
 set `colored-stats` `off` \[NI]     
 set `comment-begin` `#`     
+set `completion-description-style` `""` \[S]
 set `completion-display-width` `-1`     
 set `completion-ignore-case` `off`     
+set `completion-list-separator` `--` \[S]
 set `completion-map-case` `off`     
 set `completion-prefix-display-length` `0`     
 set `completion-query-items` `100`     
+set `completion-selection-style` `""` \[S]    
 set `convert-meta` `off`     
+set `cursor-<keymap-name>` `default` \[S]
 set `disable-completion` `off`     
 set `echo-control-characters` `on`     
 set `editing-mode` `emacs`     

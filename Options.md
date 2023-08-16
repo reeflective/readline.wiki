@@ -180,6 +180,11 @@ Some options are specific to this library, in which case their name is followed 
       insert-comment command is executed.  This command is bound
       to M-# in emacs mode and to # in vi command mode.
 
+- `completion-description-style` (\e[1;30m)    
+      The highlighting/color style to use for completion descriptions.
+      The value should only include color/style escaped characters.
+      The default description color is a light dark gray color.
+
 - `completion-display-width` (-1)    
       The number of screen columns used to display possible
       matches when performing completion.  The value is ignored
@@ -190,6 +195,10 @@ Some options are specific to this library, in which case their name is followed 
 - `completion-ignore-case` (Off)    
       If set to On, readline performs filename matching and
       completion in a case-insensitive fashion.
+
+- `completion-list-separator` (--)     
+    The string to use as a separation between completion 
+    candidates and their descriptions, if they have any.
 
 - `completion-map-case` (Off)    
       If set to On, and completion-ignore-case is enabled,
@@ -215,6 +224,12 @@ Some options are specific to this library, in which case their name is followed 
       simply listed on the terminal.  A negative value causes
       readline to never ask.
 
+- `completion-selection-style` (\e[48;05;255m)    
+      The highlighting/color style to use for the currently selected
+      completion candidate in completion menu-select mode.
+      The value should only include color/style escaped characters.
+      The default value is a white background preserving fg colors.
+
 - `convert-meta` (On)    
       If set to On, readline will convert characters with the
       eighth bit set to an ASCII key sequence by stripping the
@@ -224,6 +239,16 @@ Some options are specific to this library, in which case their name is followed 
       eight-bit characters.  This variable is dependent on the
       LC_CTYPE locale category, and may change if the locale is
       changed.
+
+- `cursor-<keymap-name>` (default)    
+      This option is a pattern option, meaning that you can specify
+      a different "option name" for each keymap. Thus by default,
+      users can specify `cursor-vi-insert`, `cursor-vi-cmd`, `cursor-vi-opp`,
+      `cursor-emacs`, etc, for each of the available keymaps.
+      Should the program using readline making use of custom keymaps,
+      this option works the same for those. Valid values for this
+      option are `block`, `beam`, `underline`, `blinking-block`, `blinking-beam`,
+      `blinking-underline` or `default`.
 
 - `disable-completion` (Off)    
       If set to On, readline will inhibit word completion.
