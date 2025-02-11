@@ -406,6 +406,21 @@ Some options are specific to this library, in which case their name is followed 
       of the list of possible completions (which may be empty)
       before cycling through the list.
 
+- `multiline-column` (On)    
+      If set to ON, when editing a buffer spaning multiple lines,
+      the left-most column of the UI will start displaying column
+      signs along with the secondary prompt (a custom or default)
+
+- `multiline-column-numbered` (Off)    
+      If set to ON, the left-most column of the UI will print 
+      dimmed line numbers if the input buffer spans multiple lines.
+
+- `multiline-column-custom` ("")    
+      If this value, specified as a string, is not nil/empty,
+      if the input buffer spans multiple lines, the column signs
+      of the left-most column will use this display string rather
+      than the default graphic columns.
+
 - `output-meta` (Off)    
       If set to On, readline will display characters with the
       eighth bit set directly rather than as a meta-prefixed
