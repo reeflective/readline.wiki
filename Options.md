@@ -250,6 +250,18 @@ Some options are specific to this library, in which case their name is followed 
       option are `block`, `beam`, `underline`, `blinking-block`, `blinking-beam`,
       `blinking-underline` or `default`.
 
+- `cursor-position-probe` (On)    
+      If set to On (the default), the display engine queries the terminal
+      for the cursor position (the `ESC[6n` Device Status Report) when it
+      needs to anchor its layout. This is what lets the shell correctly
+      reserve space and avoid overlapping the prompt at the bottom of the
+      window. Turn it Off for environments that do not reliably answer the
+      query (some minimal emulators, constrained CI, certain PTY test
+      harnesses): the engine then falls back to the printed prompt width,
+      which is exact when the input line starts at column 0. The documented
+      cost of disabling it is that the shell can no longer detect the bottom
+      of the window, so a prompt at the very bottom may overlap.
+
 - `disable-completion` (Off)    
       If set to On, readline will inhibit word completion.
       Completion characters will be inserted into the line as if

@@ -11,7 +11,7 @@
 </details>
 
 This readline library probably offers the most complete Vim edition mode out there.
-If you want to configure keybinds for each keymap, see the [configuration](https://github.com/reeflective/readline/tree/master/readline.yml) and the [widgets](./Keymaps-&-Widgets).
+If you want to configure keybinds for each keymap, see the [configuration](./Configuration-File) and the [commands](./Keymaps-&-Commands).
 
 This page gives additional explanations and details on features found in Vim modes.
 For Vim-style macro recording and execution, see the [Macros page](./Macros).

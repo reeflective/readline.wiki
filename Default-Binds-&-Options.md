@@ -35,6 +35,7 @@ set `completion-query-items` `100`
 set `completion-selection-style` `""` \[S]    
 set `convert-meta` `off`     
 set `cursor-<keymap-name>` `default` \[S]
+set `cursor-position-probe` `on` \[S]
 set `disable-completion` `off`     
 set `echo-control-characters` `on`     
 set `editing-mode` `emacs`     

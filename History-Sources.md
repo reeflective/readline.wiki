@@ -5,7 +5,7 @@ does not save accepted lines on the filesystem, and is wiped when the applicatio
 Additionally, the instance supports an arbitrary number of different history sources
 to be bound and used: see below for the list of widgets available for this.
 
-A list of history-related widgets and their descriptions is also available [here](./Keymaps-&-Widgets#History-Control).
+A list of history-related commands and their descriptions is also available [here](./Keymaps-&-Commands#history-control).
 
 
 ## File-based command history

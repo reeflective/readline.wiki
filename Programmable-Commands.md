@@ -323,3 +323,125 @@ func (rl *Shell) viSelectSurround() {
 	rl.selection.MarkSurround(bpos, epos)
 }
 ```
+
+## Key-event callbacks
+
+A recurring need when embedding the shell is to *observe a key sequence, inspect a snapshot
+of the editor state, optionally modify the line/cursor/hint, and optionally fall through to
+the key's original binding* — without patching keymaps indirectly or replaying synthetic
+keystrokes.
+
+Everything needed for this is already covered above: a **key event is just a command of your
+own, bound to the sequence you care about**. Inside it you read the editor through the
+accessors shown earlier (`Line`, `Cursor`, `Keys.Caller`, `Keymap.Main`), mutate it through
+the same setters, and — to "continue with the original binding" — look up the command that
+was bound on that sequence before and call it (`Keymap.Commands()[name]`).
+
+The small helper below packages that into an `AddKeyEvent`/`RemoveKeyEvent` API. It is pure
+user code; **the library needs no additions for this**:
+
+```go
+import (
+    "github.com/reeflective/readline"
+    "github.com/reeflective/readline/inputrc"
+)
+
+type KeyEventState struct {
+    Line      string // current input line
+    CursorPos int    // cursor position in the line
+    KeyPress  string // the sequence that triggered the callback
+    InputMode string // active editing mode ("emacs", "vi-insert", ...)
+}
+
+type KeyEventResult struct {
+    SetLine  []rune // when non-nil, replaces the input line
+    SetPos   int    // when >= 0, moves the cursor to this position
+    HintText []rune // when non-nil, shown in the hint area
+    Continue bool   // when true, also run the key's original binding
+}
+
+type KeyEvents struct {
+    rl     *readline.Shell
+    keymap string
+    orig   map[string]inputrc.Bind
+}
+
+func NewKeyEvents(rl *readline.Shell) *KeyEvents {
+    return &KeyEvents{rl: rl, keymap: string(rl.Keymap.Main()), orig: make(map[string]inputrc.Bind)}
+}
+
+func (k *KeyEvents) AddKeyEvent(seq string, cb func(arg int, state *KeyEventState) *KeyEventResult) error {
+    useq := inputrc.Unescape(seq)
+    k.orig[useq] = k.rl.Config.Binds[k.keymap][useq] // remember the original bind
+    name := "key-event:" + useq
+
+    k.rl.Keymap.Register(map[string]func(){name: func() {
+        orig := k.orig[useq]
+
+        state := &KeyEventState{ // inspect a snapshot
+            Line:      string(*k.rl.Line()),
+            CursorPos: k.rl.Cursor().Pos(),
+            KeyPress:  string(k.rl.Keys.Caller()),
+            InputMode: string(k.rl.Keymap.Main()),
+        }
+
+        res := cb(k.rl.Iterations.Get(), state)
+        if res == nil {
+            return
+        }
+
+        if res.SetLine != nil {            // modify line
+            k.rl.Line().Set(res.SetLine...)
+        }
+        if res.SetPos >= 0 {               // modify cursor
+            k.rl.Cursor().Set(res.SetPos)
+        }
+        if res.HintText != nil {           // modify hint
+            k.rl.Hint.Set(string(res.HintText))
+        }
+        if res.Continue && orig.Action != "" && !orig.Macro { // continue w/ original
+            if cmd := k.rl.Keymap.Commands()[orig.Action]; cmd != nil {
+                cmd()
+            }
+        }
+    }})
+
+    return k.rl.Config.Bind(k.keymap, useq, name, false)
+}
+
+func (k *KeyEvents) RemoveKeyEvent(seq string) error {
+    useq := inputrc.Unescape(seq)
+    orig := k.orig[useq]
+    delete(k.orig, useq)
+
+    return k.rl.Config.Bind(k.keymap, useq, orig.Action, orig.Macro) // restore the original
+}
+```
+
+Usage:
+```go
+events := NewKeyEvents(shell)
+
+// Observe Ctrl-G: show a hint, then continue with whatever Ctrl-G did before.
+events.AddKeyEvent(`\C-g`, func(arg int, s *KeyEventState) *KeyEventResult {
+    return &KeyEventResult{HintText: []rune("Ctrl-G on: " + s.Line), SetPos: -1, Continue: true}
+})
+
+// Transform the line on Ctrl-U (no fall-through).
+events.AddKeyEvent(`\C-u`, func(arg int, s *KeyEventState) *KeyEventResult {
+    return &KeyEventResult{SetLine: []rune(strings.ToUpper(s.Line)), SetPos: len(s.Line)}
+})
+```
+
+A few notes:
+- **Escaping**: pass sequences through `inputrc.Unescape` before binding; the keymap matches
+  raw key bytes, not the `\C-g` spelling (the helper does this for you).
+- **Which keymap**: the helper binds into the current main keymap (`Keymap.Main()`); register
+  into each keymap you care about (`emacs`, `vi-insert`, `vi-command`) if users switch modes.
+- **Continuing a macro bind**: if the original bind was a macro (`bind.Macro`), there is no
+  command to call — re-inject its keys with `rl.Keys.Feed(true, ...)` instead.
+- **Reading more keys** for multi-key gestures, and `Keymap.PendingCursor()`, work exactly as
+  in *Example 2* above.
+
+This is the same set of building blocks as the two examples above, composed into a reusable
+hook — which is why no new library API is required to support programmable key events.

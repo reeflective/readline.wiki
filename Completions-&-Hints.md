@@ -10,7 +10,7 @@ readline completions, for instance with the `CompleteRaw(values)` function (see 
 
 Related documentation resources:
 - The file containing the completions API is [here](https://github.com/reeflective/readline/tree/master/completions.go). 
-- The list of available completion widgets is [here](./Keymaps-&-Widgets#Completion).
+- The list of available completion commands is [here](./Keymaps-&-Commands#completion).
 
 # Table of Contents
 
@@ -22,6 +22,8 @@ Related documentation resources:
         <li><a href="#completion-candidates">Completion Candidates</a></li>
         <li><a href="#autosuffix-removal">Autosuffix removal</a></li>
         <li><a href="#hints-and-usage-strings">Hints and usage strings</a></li>
+        <li><a href="#the-hint-area-and-its-lanes">The hint area and its lanes</a></li>
+        <li><a href="#asynchronous-updates">Asynchronous updates</a></li>
     </ul></li>
 </ul>
 </details>
@@ -155,6 +157,88 @@ Both functions -and the messages they return- will actually have the same behavi
 printing those messages below the current input line. Note that these strings can
 contain arbitrary escaped colors/text effects: the shell will both render them and
 correctly take them into account when padding/displaying.
+
+
+## The hint area and its lanes
+
+The usage/error messages above are returned by the completer. In addition, the shell
+exposes the hint area directly through `rl.Hint`, as a set of **independent lanes** that
+are rendered top to bottom. Keeping them separate lets passive hinting, asynchronous
+status reporting and completion hints coexist without overwriting one another:
+
+| Lane | Set with | Purpose & lifetime |
+|------|----------|--------------------|
+| persistent | `rl.Hint.Persist` / `ResetPersist` | sticky status (e.g. Vim register/iteration); set by commands |
+| provided   | `rl.Hint.SetProvider` | passive hint, recomputed from the current line on every refresh |
+| transient  | `rl.Hint.SetTransient` / `ClearTransient` | one-shot/async status; **not** cleared by completion or isearch |
+| completion | the completer's `Usage`/`Message`, `rl.Hint.Set` / `SetTemporary` | completion & command hints |
+
+**Passive provider hint** — recomputed on every redisplay, so it tracks the input as it
+changes. It renders above the transient and completion lanes. Return `nil`/empty for no hint:
+```go
+rl.Hint.SetProvider(func(line []rune, cursor int) []rune {
+    return []rune("hint computed from: " + string(line))
+})
+```
+
+**Transient (status) hint** — unlike the completion lane, it is not cleared by completion
+or incremental-search activity; it persists until replaced or cleared. It is the right
+channel for explicit status messages, typically pushed asynchronously (see below). It is
+safe to call from any goroutine:
+```go
+rl.Hint.SetTransient("\x1b[33m⣾ working…\x1b[0m")
+rl.Hint.ClearTransient()
+```
+
+
+## Asynchronous updates
+
+The `Readline()` loop blocks while waiting for a keypress. To let a background goroutine
+update the interface while the shell is idle, the shell provides a wake primitive:
+```go
+rl.Keys.RequestRefresh() // safe from any goroutine; repaints an idle shell
+```
+You rarely need to call it directly: the asynchronous hint and completion APIs call it for
+you. In all cases the actual rendering happens on the `Readline()` goroutine (the wake only
+unblocks it), so background producers never write to the display themselves — they only
+mutate their own data and call one of the methods below.
+
+**Async status in the hint lane** — set a transient hint from a goroutine; the idle shell
+repaints on its own, with no keystroke:
+```go
+go func() {
+    for _, stage := range stages {
+        time.Sleep(step)
+        rl.Hint.SetTransient(stage)
+    }
+    rl.Hint.ClearTransient()
+}()
+```
+
+**Async completions** — when a completion menu is open and a background producer has new
+results, ask the shell to regenerate the menu in place:
+```go
+func (rl *Shell) RefreshCompletions()
+```
+- Safe from any goroutine; a clean no-op when no menu is active.
+- Re-runs the completer and rebuilds the open menu, repainting without a keystroke.
+- If the user has a candidate selected, the selection is **preserved**: the same candidate
+  (matched by tag+value) is re-selected in the rebuilt menu. If it no longer exists in the
+  new results, the menu stays open with no selection.
+
+Typical pattern — a producer grows a cache the completer reads, then calls `RefreshCompletions`:
+```go
+rl.Completer = func(line []rune, cursor int) readline.Completions {
+    return readline.CompleteValues(cache.snapshot()...) // reads the shared cache
+}
+
+go func() {
+    for host := range discovered {
+        cache.add(host)
+        rl.RefreshCompletions() // menu fills in live; any selection is kept
+    }
+}()
+```
 
 
 

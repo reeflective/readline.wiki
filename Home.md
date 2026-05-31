@@ -2,7 +2,7 @@
 ## Users
 
 <details>
-<summary>Options</summary>
+<summary><a href="./Options">Options</a></summary>
 <ul>
         <li><a href="./Options#introduction">Introduction</a></li>
         <li><a href="./Options#setting-options-in-the-inputrc-file">Setting options in the <code>.inputrc</code> file</a></li>
@@ -12,10 +12,10 @@
 </details>
 
 <details>
-<summary>Keymaps & Commands</summary>
+<summary><a href="./Keymaps-&-Commands">Keymaps & Commands</a></summary>
 <ul>
     <li><a href="#table-of-contents">Table of Contents</a></li>
-    <li><a href="#./Keymaps-&-Commands#keymaps">Keymaps</a><ul>
+    <li><a href="./Keymaps-&-Commands#keymaps">Keymaps</a><ul>
         <li><a href="./Keymaps-&-Commands#available-keymaps">Available keymaps</a></li>
         <li><a href="./Keymaps-&-Commands#key-dispatch--matching">Key dispatch & matching</a></li>
         <li><a href="./Keymaps-&-Commands#example">Example</a></li>
@@ -34,7 +34,7 @@
 </details>
 
 <details>
-<summary>Default Binds & Options</summary>
+<summary><a href="./Default-Binds-&-Options">Default Binds & Options</a></summary>
 <ul>
     <li><a href="./Default-Binds-&-Options#options">Options</a></li>
     <li><a href="./Default-Binds-&-Options#emacs">Emacs</a><ul>
@@ -57,7 +57,7 @@
 </details>
 
 <details>
-<summary>Macros</summary>
+<summary><a href="./Macros">Macros</a></summary>
 <ul>
         <li><a href="./Macros#emacs-mode">Emacs mode</a></li>
         <li><a href="./Macros#vim-mode">Vim mode</a></li>
@@ -66,7 +66,7 @@
 </details>
 
 <details>
-<summary>Vim (additional features)</summary>
+<summary><a href="./Vim-Mode">Vim (additional features)</a></summary>
 <ul>
         <li><a href="./Vim-Mode#registers">Registers</a></li>
         <li><a href="./Vim-Mode#text-objects-examples">Text objects (examples)</a></li>
@@ -79,7 +79,7 @@
 ## Developers 
 
 <details>
-<summary>Introduction</summary>
+<summary><a href="./Introduction">Introduction</a></summary>
 <ul>
         <li><a href="./Introduction#current-shell-libraries">Current shell libraries</a></li>
         <li><a href="./Introduction#original-readline-compatiblity">Original readline compatiblity</a></li>
@@ -91,7 +91,7 @@
 </details>
 
 <details>
-<summary>Configuration File</summary>
+<summary><a href="./Configuration-File">Configuration File</a></summary>
 <ul>
             <li><a href="./Configuration-File#loading-configurations">Loading configurations</a></li>
             <li><a href="./Configuration-File#global-options">Global options</a></li>
@@ -101,7 +101,7 @@
 </details>
 
 <details>
-<summary>History Sources</summary>
+<summary><a href="./History-Sources">History Sources</a></summary>
 <ul>
         <li><a href="./History-Sources#file-based-command-history">File-based command history</a></li>
         <li><a href="./History-Sources#adding-and-removing-histories">Adding and removing histories</a></li>
@@ -111,7 +111,7 @@
 </details>
 
 <details>
-<summary>Prompts</summary>
+<summary><a href="./Prompts">Prompts</a></summary>
 <ul>
         <li><a href="./Prompts#prompt-handlers">Prompt handlers</a></li>
         <li><a href="./Prompts#logging-to-the-shell">Logging to the shell</a><ul>
@@ -123,31 +123,34 @@
 </details>
 
 <details>
-<summary>Programable Commands</summary>
+<summary><a href="./Programmable-Commands">Programmable Commands</a></summary>
 <ul>
         <li><a href="./Programmable-Commands#introduction">Introduction</a></li>
         <li><a href="./Programmable-Commands#accessing-readline-components">Accessing readline components</a></li>
         <li><a href="./Programmable-Commands#the-keymap-engine">The keymap engine</a></li>
         <li><a href="./Programmable-Commands#example-1-adding-a-url-selection-command">Example 1: Adding a URL-selection command</a></li>
         <li><a href="./Programmable-Commands#example-2-adding-a-surround-change-command">Example 2: Adding a surround-change command</a></li>
+        <li><a href="./Programmable-Commands#key-event-callbacks">Key-event callbacks</a></li>
     </ul></li>
 </ul>
 </details>
 
 <details>
-<summary>Completions & Hints</summary>
+<summary><a href="./Completions-&-Hints">Completions & Hints</a></summary>
 <ul>
         <li><a href="./Completions-&-Hints#the-completions-container">The <code>Completions</code> container</a></li>
         <li><a href="./Completions-&-Hints#completion-candidates">Completion Candidates</a></li>
         <li><a href="./Completions-&-Hints#autosuffix-removal">Autosuffix removal</a></li>
         <li><a href="./Completions-&-Hints#hints-and-usage-strings">Hints and usage strings</a></li>
+        <li><a href="./Completions-&-Hints#the-hint-area-and-its-lanes">The hint area and its lanes</a></li>
+        <li><a href="./Completions-&-Hints#asynchronous-updates">Asynchronous updates</a></li>
     </ul></li>
 </ul>
 </details>
 
 
 <details>
-<summary>Syntax Highlighting</summary>
+<summary><a href="./Syntax-Highlighting">Syntax Highlighting</a></summary>
 <ul>
         <li><a href="./Syntax-Highlighting#builtin-highlighting">Builtin highlighting</a></li>
         <li><a href="./Syntax-Highlighting#writing-the-callback">Writing the callback</a></li>
@@ -156,7 +159,7 @@
 </details>
 
 <details>
-<summary>Multiline support</summary>
+<summary><a href="./Multiline">Multiline support</a></summary>
 <ul>
         <li><a href="./Multiline#writing-the-callback">Writing the callback</a></li>
         <li><a href="./Multiline#example">Example</a></li>
