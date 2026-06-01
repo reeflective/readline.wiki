@@ -744,6 +744,22 @@ The notation is as follows :
     Invoke an editor on the current command line, and execute the result as shell commands.
     Readline attempts to invoke $VISUAL, $EDITOR, and emacs as the editor, in that order.
 
+- `bracketed-paste-begin`  
+    Insert pasted text as literal content. When bracketed paste is enabled (see the `enable-bracketed-paste` option),
+    terminals wrap pasted text between `ESC [200~` and `ESC [201~` markers; this command, bound to the start marker,
+    reads everything up to the end marker and inserts it verbatim instead of interpreting control characters or key
+    bindings contained in it. Carriage returns in the pasted text are normalised to newlines so multi-line pastes are
+    stored and displayed correctly.  
+    Bound by default to `\e[200~`; it only fires when `enable-bracketed-paste` is on.
+
+- `skip-csi-sequence`  
+    Read and discard the rest of a multi-byte CSI sequence, the kind terminals send for keys such as Home, End,
+    Page-Up/Down or the function keys (an `ESC [` introducer, optional parameter/intermediate bytes, then a single final byte).  
+    Bind it to `\e[` so that special keys without an explicit binding are swallowed instead of inserting their trailing
+    bytes (e.g. `15~`, `Z`, `1;5D`) as stray characters into the line. Longer, explicitly bound sequences such as the
+    arrow keys (`\e[A`) still take precedence; this only catches sequences nothing else claims.  
+    Unbound by default (as in GNU readline); enable it from your inputrc with `"\e[": skip-csi-sequence`.
+
 
 ----
 ## Text Objects
