@@ -159,6 +159,25 @@
 </details>
 
 <details>
+<summary><a href="./Inline-Suggestions">Inline Suggestions</a></summary>
+<ul>
+        <li><a href="./Inline-Suggestions#the-api">The API</a></li>
+        <li><a href="./Inline-Suggestions#setting-a-suggestion">Setting a suggestion</a></li>
+        <li><a href="./Inline-Suggestions#accepting-a-suggestion">Accepting a suggestion</a></li>
+    </ul></li>
+</ul>
+</details>
+
+<details>
+<summary><a href="./Bracketed-Paste">Bracketed Paste</a></summary>
+<ul>
+        <li><a href="./Bracketed-Paste#the-paste-transformer">The paste transformer</a></li>
+        <li><a href="./Bracketed-Paste#example">Example</a></li>
+    </ul></li>
+</ul>
+</details>
+
+<details>
 <summary><a href="./Multiline">Multiline support</a></summary>
 <ul>
         <li><a href="./Multiline#writing-the-callback">Writing the callback</a></li>

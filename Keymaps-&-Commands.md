@@ -581,6 +581,14 @@ The notation is as follows :
 - `autosuggest-enable`  
     Enable line history autosuggestions. 
 
+- `inline-suggest-accept`  
+    If the application has set an inline suggestion (see the [Inline Suggestions](./Inline-Suggestions) page) and it extends
+    the current line with the cursor at its end, insert the whole suggestion and move the cursor to the end of it. 
+
+- `inline-suggest-accept-word`  
+    Same as `inline-suggest-accept`, but only accepts the next word of the inline suggestion (leading whitespace plus the
+    following run of non-whitespace runes), leaving the rest as a suggestion. 
+
 - `yank-last-arg` `(insert-last-argument) or (vi-yank-arg)`  
     Insert the last argument to the previous command (the last word of the previous history entry).  
     With a numeric argument, behave exactly like yank-nth-arg.  Successive calls to yank-last-arg move back through the history list,
